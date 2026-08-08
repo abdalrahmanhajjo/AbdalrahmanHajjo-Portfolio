@@ -1,67 +1,103 @@
 import React from 'react';
 import { FaDownload } from 'react-icons/fa';
-
-// Web-ready profile photo served from /public/images.
-const meImage = `${import.meta.env.BASE_URL}images/me.jpg`;
+import { usePortfolio } from '../context/PortfolioContext';
+import { useEditMode } from '../context/EditModeContext';
+import EditableText from './edit/EditableText';
+import { AddRow, ListControls } from './edit/ListControls';
+import Stats from './Stats';
 
 const About = () => {
+  const { portfolio, updateField } = usePortfolio();
+  const { editMode } = useEditMode();
+  const about = portfolio?.about ?? {};
+  const paragraphs = about.paragraphs ?? [];
+  const title = about.title ?? 'About';
+  const cvLabel = about.cvLabel ?? 'Download CV';
+
   return (
-    <section className="about section" id="about">
-      <div className="container">
-        <div className="section-header" data-aos="fade-up">
-          <h2 className="section-title">About Me</h2>
-          <p className="section-subtitle">
-            Computer Science finalist and full-stack developer shipping real products
-          </p>
-        </div>
+    <section className="section wrap" id="about" aria-labelledby="about-title">
+      <div className="about-head" data-reveal>
+        <h2 className="about-title display h2" id="about-title">
+          <EditableText
+            as="span"
+            className="gt-in"
+            value={title}
+            onChange={(v) => updateField('about.title', v)}
+            placeholder="Section title"
+          />
+        </h2>
 
-        <div className="about-grid">
-          {/* Profile photo */}
-          <div className="about-image hover-lift" data-aos="fade-right" data-aos-delay="200">
-           <img
-             src={meImage}
-             alt="Portrait of Abdalrahman Hajjo"
-             width="1320"
-             height="1600"
-             loading="lazy"
-             decoding="async"
-           />
-          </div>
+        <div className="about-copy">
+          {paragraphs.map((text, i) => (
+            // Paragraphs are positional and may be reworded freely, so the
+            // index is the only stable identity available here.
+            <div className="about-para" key={i}>
+              <EditableText
+                as="p"
+                className={i === 0 ? 'lede' : 'prose prose-mute'}
+                multiline
+                value={text}
+                onChange={(v) => updateField(`about.paragraphs.${i}`, v)}
+                placeholder="Paragraph"
+              />
+              {editMode && (
+                <ListControls
+                  path="about.paragraphs"
+                  index={i}
+                  total={paragraphs.length}
+                  label="paragraph"
+                />
+              )}
+            </div>
+          ))}
 
-          {/* Bio text + CV download */}
-          <div className="about-content" data-aos="fade-left" data-aos-delay="200">
-            <h2>I'm Abdalrahman Hajjo</h2>
-            <br />
-            <p>
-              A full-stack developer based in Tripoli, Lebanon. I build modern
-              web and mobile applications with clean, maintainable code and
-              interfaces that stay out of the user's way.
-            </p>
-            <br />
-            <p>
-              Currently in my final year studying Computer Science at Beirut 
-              Arab University, I combine academic knowledge with practical 
-              experience to deliver high-quality solutions.
-            </p>
-            <br />
-            <p>
-              When I'm not coding, you'll find me exploring new technologies, contributing 
-              to open-source projects, or sharing knowledge with the developer community.
-            </p>
+          {editMode && (
+            <AddRow path="about.paragraphs" template="New paragraph" label="Add paragraph" />
+          )}
 
-            <div style={{ marginTop: '2rem' }}>
-              <a 
-                href="https://baudom-my.sharepoint.com/:w:/r/personal/aah276_student_bau_edu_lb/_layouts/15/Doc.aspx?sourcedoc=%7BE3B4C2B4-30EA-4C33-A217-5C51FA9EC461%7D&file=Abdalrahman_Ahmad_Hajjo_CV_Best.docx&action=default&mobileredirect=true" 
-                className="btn btn-primary" 
-                target="_blank" 
+          {/* The CV used to be a bare arrow icon tucked into the heading, with
+              its only label in a title attribute. For a portfolio the CV is a
+              primary action, so it gets a real, visible button. */}
+          {editMode ? (
+            /* The link and its label were both unreachable — the button only
+               rendered when `cvLink` was already set, so an owner who had
+               never set one had nothing to click to set it. */
+            <div className="edit-fields">
+              <div className="edit-field">
+                <span>CV URL</span>
+                <EditableText
+                  value={about.cvLink ?? ''}
+                  onChange={(v) => updateField('about.cvLink', v)}
+                  placeholder="https://…"
+                />
+              </div>
+              <div className="edit-field">
+                <span>Label</span>
+                <EditableText
+                  value={cvLabel}
+                  onChange={(v) => updateField('about.cvLabel', v)}
+                  placeholder="Download CV"
+                />
+              </div>
+            </div>
+          ) : (
+            about.cvLink && (
+              <a
+                className="btn btn-secondary about-cv"
+                href={about.cvLink}
+                target="_blank"
                 rel="noopener noreferrer"
               >
-                <FaDownload /> Download CV
+                <FaDownload aria-hidden="true" />
+                {cvLabel}
+                <span className="sr-only"> (opens in a new tab)</span>
               </a>
-            </div>
-          </div>
+            )
+          )}
         </div>
       </div>
+
+      <Stats />
     </section>
   );
 };

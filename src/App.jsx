@@ -5,94 +5,146 @@ import Hero from './components/Hero';
 import Marquee from './components/Marquee';
 import About from './components/About';
 import Skills from './components/Skills';
-import Stats from './components/Stats';
+import Experience from './components/Experience';
+import Education from './components/Education';
 import Projects from './components/Projects';
 import Certifications from './components/Certifications';
-import Contact from './components/Contact';
+import SectionBoundary from './components/SectionBoundary';
 import Footer from './components/Footer';
+// The edit UI (toolbar, login dialog, icon picker and its ~100-icon catalog)
+// is only reachable by the owner, so it must not sit in the visitor's bundle.
+const EditToolbar = lazy(() => import('./components/edit/EditToolbar'));
 import useScrollReveal from './hooks/useScrollReveal';
+import { AuthProvider } from './context/AuthContext';
+import { EditModeProvider } from './context/EditModeContext';
+import { PortfolioProvider, usePortfolio } from './context/PortfolioContext';
+import { useEditMode } from './context/EditModeContext';
 import './App.css';
 import './styles/variables.css';
 import './styles/base.css';
 import './styles/components.css';
+// After components: the per-section surfaces intentionally override the flat
+// paper fill those rules assume.
+import './styles/surfaces.css';
 import './styles/animations.css';
+import './styles/edit.css';
 
-// Below-the-fold interactive widget — split into its own chunk and mounted
-// only once the page is idle, so it never competes with first paint.
-const AiAssistant = lazy(() => import('./components/AiAssistant'));
+// After this long a "loading" spinner stops being reassuring and starts
+// looking broken, so we explain what is happening.
+const SLOW_LOAD_MS = 2500;
 
-function App() {
-  const [theme, setTheme] = useState('dark');
-  const [isLoading, setIsLoading] = useState(true);
-  const [showAssistant, setShowAssistant] = useState(false);
+// The page itself. Lives inside the providers so every section can read the
+// portfolio content and the current edit state straight from context.
+function AppContent() {
+  const { loading } = usePortfolio();
+  const { editMode } = useEditMode();
+  const [splashDone, setSplashDone] = useState(false);
+  const [slow, setSlow] = useState(false);
 
-  // Bring the data-aos sections (About, Certifications, Contact) to life.
+  // Brings the [data-reveal] sections in as they enter the viewport.
   useScrollReveal();
 
   useEffect(() => {
-    // Dark is the signature theme; honor an explicit saved preference otherwise.
-    const savedTheme = localStorage.getItem('theme') || 'dark';
-    setTheme(savedTheme);
-
-    // Brief splash to cover font swap, then get out of the user's way.
-    const timer = setTimeout(() => {
-      setIsLoading(false);
-    }, 350);
-
+    // A brief splash covers the webfont swap, then gets out of the way.
+    const timer = setTimeout(() => setSplashDone(true), 320);
     return () => clearTimeout(timer);
   }, []);
 
-  // Drive the theme from the <html> element — the CSS variables live on
-  // [data-theme="dark"], which the inline boot script set on <html>. Without
-  // this, toggling only changed the inner .app div and nothing switched.
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme);
-  }, [theme]);
+    if (!loading) return undefined;
+    const timer = setTimeout(() => setSlow(true), SLOW_LOAD_MS);
+    return () => clearTimeout(timer);
+  }, [loading]);
 
-  // Defer loading the chat widget chunk until the browser is idle.
+  // Drive the reading-progress bar at the top of the window.
   useEffect(() => {
-    const ric = window.requestIdleCallback || ((cb) => window.setTimeout(cb, 200));
-    const cancel = window.cancelIdleCallback || window.clearTimeout;
-    const id = ric(() => setShowAssistant(true));
-    return () => cancel(id);
+    const bar = document.getElementById('scrollProgress');
+    if (!bar) return undefined;
+
+    const onScroll = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = max > 0 ? (window.scrollY / max) * 100 : 0;
+      bar.style.width = `${pct}%`;
+    };
+
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
   }, []);
 
-  const toggleTheme = () => {
-    const newTheme = theme === 'dark' ? 'light' : 'dark';
-    setTheme(newTheme);
-    localStorage.setItem('theme', newTheme);
-  };
+  const isLoading = !splashDone || loading;
 
   return (
-    <LazyMotion features={domAnimation}>
-      <div className="app" data-theme={theme}>
-        {isLoading && (
-          <div className="loading-screen">
-            <div className="loading-spinner"></div>
-          </div>
-        )}
+    <div className="app">
+      {isLoading && (
+        /* role="status" so the wait is announced rather than silent. */
+        <div className="loading-screen" role="status" aria-live="polite">
+          <div className="loading-spinner" aria-hidden="true" />
+          <p className="loading-note">
+            {slow ? 'Still loading — the content server may be waking up.' : 'Loading'}
+          </p>
+        </div>
+      )}
 
-        <div className="scroll-progress" id="scrollProgress"></div>
-        <div className="grain" aria-hidden="true"></div>
+      {/* WCAG 2.4.1: let keyboard users jump the header. */}
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
 
-        <Header theme={theme} toggleTheme={toggleTheme} />
-        <main>
-          <Hero />
-          <Marquee />
-          <About />
-          <Skills />
-          <Stats />
-          <Projects />
-          <Certifications />
-          <Contact />
+      <div className="scroll-progress" id="scrollProgress" aria-hidden="true" />
+
+      {/* Everything sits on one rounded card floating over the grey backdrop. */}
+      <div className="shell">
+        <div className="grain" aria-hidden="true" />
+
+        <Header />
+
+        {/* Each section is isolated. Content comes from a schema-less store, so
+            one malformed field is a realistic failure — and without a boundary
+            it unmounts the whole tree and serves a blank page. */}
+        <main className="app-main" id="main" tabIndex={-1}>
+          {[
+            ['Hero', Hero],
+            ['Technologies', Marquee],
+            ['About', About],
+            ['Featured work', Projects],
+            ['Technical expertise', Skills],
+            ['Experience', Experience],
+            ['Education', Education],
+            ['Certifications', Certifications],
+          ].map(([name, Section]) => (
+            <SectionBoundary key={name} name={name} editMode={editMode}>
+              <Section />
+            </SectionBoundary>
+          ))}
         </main>
-        <Footer />
-        {showAssistant && (
-          <Suspense fallback={null}>
-            <AiAssistant />
-          </Suspense>
-        )}
+
+        <SectionBoundary name="Contact" editMode={editMode}>
+          <Footer />
+        </SectionBoundary>
       </div>
+
+      <Suspense fallback={null}>
+        <EditToolbar />
+      </Suspense>
+    </div>
+  );
+}
+
+function App() {
+  return (
+    <LazyMotion features={domAnimation}>
+      <AuthProvider>
+        <EditModeProvider>
+          <PortfolioProvider>
+            <AppContent />
+          </PortfolioProvider>
+        </EditModeProvider>
+      </AuthProvider>
     </LazyMotion>
   );
 }

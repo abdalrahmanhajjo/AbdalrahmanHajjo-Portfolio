@@ -1,30 +1,34 @@
 import { useEffect } from 'react';
 
+const SELECTOR = '[data-reveal],[data-reveal-stagger],[data-aos]';
+
 /**
- * Lightweight AOS-style scroll reveal for any element marked with `data-aos`
- * (e.g. `fade-up`, `fade-right`, `fade-left`). The hidden baseline is opted
- * into from JS via the `aos-ready` class, so if JavaScript never runs the
- * content stays fully visible instead of being stuck at opacity 0.
+ * Lightweight scroll reveal. Any element marked `data-reveal`,
+ * `data-reveal-stagger`, or the legacy `data-aos` fades and rises into place
+ * the first time it enters the viewport.
  *
- * Honors an optional `data-aos-delay` (milliseconds) and respects the user's
- * reduced-motion preference by revealing everything immediately.
+ * The hidden baseline is opted into from JS by adding `reveal-ready` to
+ * <html>, so if this hook never runs — JS disabled, bundle error — the content
+ * stays fully visible rather than being stranded at opacity 0.
+ *
+ * Honors `data-aos-delay` (milliseconds) and reduced-motion preferences.
  */
 export default function useScrollReveal() {
   useEffect(() => {
-    const els = Array.from(document.querySelectorAll('[data-aos]'));
-    if (!els.length) return;
+    const root = document.documentElement;
 
-    const prefersReduced = window.matchMedia(
-      '(prefers-reduced-motion: reduce)'
-    ).matches;
+    const reveal = (el) => {
+      el.classList.add('is-visible', 'aos-animate');
+    };
 
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced) {
-      els.forEach((el) => el.classList.add('aos-animate'));
-      return;
+      document.querySelectorAll(SELECTOR).forEach(reveal);
+      return undefined;
     }
 
-    // Only now — once we can actually reveal them — hide the elements.
-    document.documentElement.classList.add('aos-ready');
+    // Only hide things once we know we can bring them back.
+    root.classList.add('reveal-ready');
 
     const observer = new IntersectionObserver(
       (entries, obs) => {
@@ -32,14 +36,32 @@ export default function useScrollReveal() {
           if (!entry.isIntersecting) return;
           const delay = entry.target.getAttribute('data-aos-delay');
           if (delay) entry.target.style.transitionDelay = `${delay}ms`;
-          entry.target.classList.add('aos-animate');
+          reveal(entry.target);
           obs.unobserve(entry.target); // reveal once, then stop watching
         });
       },
-      { threshold: 0.12, rootMargin: '0px 0px -10% 0px' }
+      { threshold: 0.1, rootMargin: '0px 0px -8% 0px' }
     );
 
-    els.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    const observed = new WeakSet();
+    const observeAll = () => {
+      document.querySelectorAll(SELECTOR).forEach((el) => {
+        if (observed.has(el)) return;
+        observed.add(el);
+        observer.observe(el);
+      });
+    };
+
+    observeAll();
+
+    // Sections mount asynchronously (content arrives from the API), so watch
+    // for new nodes and start observing those too.
+    const mo = new MutationObserver(observeAll);
+    mo.observe(document.body, { childList: true, subtree: true });
+
+    return () => {
+      observer.disconnect();
+      mo.disconnect();
+    };
   }, []);
 }

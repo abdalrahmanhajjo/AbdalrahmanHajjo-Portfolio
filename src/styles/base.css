@@ -1,179 +1,404 @@
-/* Reset and Base Styles */
-*, *::before, *::after {
+/* ==========================================================================
+   Base — reset, page shell, typography primitives, shared controls
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
 html {
-  scroll-behavior: smooth;
   font-size: 16px;
+  scroll-behavior: smooth;
+  /* `overflow-x: hidden` here silently broke the sticky header.
+     `hidden` makes the element a scroll container, so `position: sticky`
+     descendants stick to *it* rather than to the viewport — the header was
+     declared sticky and simply scrolled away with the page.
+     `clip` does the same clipping without creating a scroll container. The
+     `hidden` line stays as the fallback for browsers that lack `clip`
+     (Safari < 16): an unsupported declaration is dropped, leaving it. */
   overflow-x: hidden;
+  overflow-x: clip;
+  /* The sticky header lives inside the shell; offset anchor jumps past it. */
+  scroll-padding-top: clamp(80px, 9vw, 120px);
 }
 
 body {
   font-family: var(--font-body);
-  background-color: var(--bg-primary);
-  color: var(--text-primary);
+  font-size: var(--fs-body);
   line-height: 1.6;
-  overflow-x: hidden;
+  color: var(--ink);
+  background: var(--backdrop);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
-  transition: background-color var(--transition-normal), color var(--transition-normal);
+  /* Same reason as on <html> above — `hidden` here also creates a scroll
+     container and defeats the sticky header. */
+  overflow-x: hidden;
+  overflow-x: clip;
 }
 
-/* Typography */
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-display);
-  font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.03em;
-  color: var(--text-heading);
-  text-wrap: balance;
-}
-
-h1 {
-  font-size: clamp(2.5rem, 8vw, 4.5rem);
-  font-weight: 700;
-  line-height: 1.05;
-}
-
-h2 {
-  font-size: clamp(2rem, 5vw, 3.25rem);
-  font-weight: 700;
-}
-
-h3 {
-  font-size: clamp(1.4rem, 3.5vw, 1.9rem);
-  font-weight: 600;
-  letter-spacing: -0.02em;
-}
-
-p {
-  color: var(--text-secondary);
-  font-size: clamp(1rem, 2vw, 1.125rem);
-  line-height: 1.7;
-  text-wrap: pretty;
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
 }
 
 a {
-  color: var(--accent-500);
+  color: inherit;
   text-decoration: none;
-  transition: color var(--transition-normal);
 }
 
-a:hover {
-  color: var(--accent-600);
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
 }
 
-/* Buttons */
+ul,
+ol {
+  list-style: none;
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* The footer is near-black, where an ink outline is invisible. */
+.footer :focus-visible {
+  outline-color: #fff;
+}
+
+/* Skip link — WCAG 2.4.1. Hidden until focused, then pinned top-left. */
+.skip-link {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translate(-50%, -120%);
+  z-index: 2000;
+  padding: 0.85rem 1.4rem;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 0 0 10px 10px;
+  font-size: var(--fs-label);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  transition: transform var(--t-fast);
+}
+
+.skip-link:focus-visible {
+  transform: translate(-50%, 0);
+  outline-color: var(--paper);
+  outline-offset: -6px;
+}
+
+/* ── The page shell ────────────────────────────────────────────────────────
+   The entire site sits on a rounded white card floating on a grey backdrop.
+   This is the defining container of the layout. */
+.app {
+  min-height: 100vh;
+  padding: clamp(0px, 2.2vw, 30px);
+  display: flex;
+  justify-content: center;
+  background:
+    radial-gradient(120% 80% at 50% 0%, #f2f3f5 0%, var(--backdrop) 70%);
+}
+
+.shell {
+  width: 100%;
+  max-width: var(--shell-max);
+  background: var(--paper);
+  border-radius: var(--r-shell);
+  box-shadow: var(--shadow-shell);
+  overflow: clip;
+  position: relative;
+  isolation: isolate;
+}
+
+/* Inner horizontal rhythm — every section body uses this. */
+.wrap {
+  width: 100%;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  padding-block: var(--section-y);
+}
+
+/* ── Gradient display type ────────────────────────────────────────────────
+   `.gt` fades the text to grey at both ends; `.gt-in` fades from grey into
+   solid ink (for headings that start a line). On dark blocks, `.gt-dark`. */
+.gt,
+.gt-in,
+.gt-dark {
+  background-image: var(--ramp-light);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.gt-in {
+  background-image: var(--ramp-short);
+}
+
+.gt-dark {
+  background-image: var(--ramp-dark);
+}
+
+/* Display headings */
+.display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: -0.022em;
+  line-height: 0.92;
+}
+
+.h-mega {
+  font-size: var(--fs-mega);
+}
+
+.h2 {
+  font-size: var(--fs-h2);
+}
+
+/* Body copy. Sentence case and 16px+ — uppercase is reserved for the short
+   labels below, because multi-sentence uppercase measurably slows reading. */
+.prose {
+  font-family: var(--font-body);
+  font-size: var(--fs-prose);
+  line-height: 1.65;
+  color: var(--ink-soft);
+  max-width: 68ch;
+  text-wrap: pretty;
+}
+
+.prose + .prose {
+  margin-top: 0.9em;
+}
+
+.prose-mute {
+  color: var(--ink-mute);
+}
+
+/* Small uppercase label — the recurring "DESIGNER EST.2000" treatment */
+.label {
+  font-family: var(--font-body);
+  font-size: var(--fs-label);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.label-mute {
+  color: var(--ink-mute);
+}
+
+.lede {
+  font-size: var(--fs-prose);
+  line-height: 1.6;
+  color: var(--ink-soft);
+  max-width: 60ch;
+  text-wrap: pretty;
+}
+
+/* ── Shared controls ──────────────────────────────────────────────────────── */
+
+/* Outlined pill — nav items, tabs, footer buttons */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  height: var(--ctrl);
+  padding-inline: clamp(0.9rem, 1.5vw, 1.5rem);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-pill);
+  font-size: var(--fs-label);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  color: var(--ink-soft);
+  background: transparent;
+  transition: color var(--t-fast), background-color var(--t-fast),
+    border-color var(--t-fast);
+}
+
+/* Hover and "you are here" must not look the same.
+   They previously shared one solid-black treatment, so pointing at any pill
+   made it indistinguishable from the current section — the nav appeared to
+   report two active locations at once. Hover is now a soft grey fill;
+   solid black is reserved for the section actually in view. */
+.pill:hover {
+  color: var(--ink);
+  background: var(--paper-3);
+  border-color: var(--ink-soft);
+}
+
+.pill.is-active {
+  color: var(--paper);
+  background: var(--ink);
+  border-color: var(--ink);
+  font-weight: 500;
+}
+
+/* Colour is not the only signal: the current section also carries a marker
+   dot, so the state survives greyscale, high-contrast and colour-blind
+   viewing (WCAG 1.4.1 Use of Colour). */
+.pill.is-active::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  flex: 0 0 auto;
+}
+
+.pill.is-active:hover {
+  color: var(--paper);
+  background: var(--ink-soft);
+  border-color: var(--ink-soft);
+}
+
+/* Circular icon button */
+.circ {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--ctrl);
+  height: var(--ctrl);
+  flex: 0 0 auto;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  background: transparent;
+  transition: color var(--t-fast), background-color var(--t-fast),
+    border-color var(--t-fast), transform var(--t-fast);
+}
+
+.circ:hover {
+  color: var(--paper);
+  background: var(--ink);
+  border-color: var(--ink);
+  transform: translateY(-2px);
+}
+
+/* Primary action — solid ink. One per section, at most. */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--space-sm);
-  padding: var(--space-lg) var(--space-2xl);
-  border-radius: var(--radius-md);
-  font-weight: 600;
-  text-decoration: none;
-  transition: all var(--transition-normal);
-  cursor: pointer;
-  border: none;
-  font-size: 1rem;
-  position: relative;
-  overflow: hidden;
+  gap: 0.6em;
+  min-height: 52px;
+  padding: 0.6rem clamp(1.2rem, 2.2vw, 2rem);
+  border: 1px solid var(--ink);
+  border-radius: var(--r-pill);
+  background: var(--ink);
+  color: var(--paper);
+  font-size: var(--fs-body);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-align: center;
+  transition: background-color var(--t-fast), color var(--t-fast),
+    border-color var(--t-fast), transform var(--t-fast);
 }
 
-.btn::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.2) 50%, transparent 70%);
-  transform: translateX(-100%);
-  transition: transform 0.6s;
-}
-
-.btn:hover::before {
-  transform: translateX(100%);
-}
-
-.btn-primary {
-  background: var(--bg-accent);
-  color: white;
-  box-shadow: var(--shadow-md);
-}
-
-.btn-primary:hover {
+.btn:hover {
   transform: translateY(-2px);
-  box-shadow: var(--shadow-xl);
+  background: var(--ink-soft);
+  border-color: var(--ink-soft);
 }
 
+.btn:active {
+  transform: translateY(0);
+}
+
+/* Secondary action — outlined, same size so the pair reads as one control set */
 .btn-secondary {
-  background: var(--bg-glass);
-  color: var(--text-primary);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line-strong);
 }
 
 .btn-secondary:hover {
-  background: var(--bg-glass-strong);
-  transform: translateY(-2px);
+  background: var(--paper-3);
+  color: var(--ink);
+  border-color: var(--ink);
 }
 
-/* Forms */
-input, textarea, select {
-  font-family: inherit;
-  font-size: inherit;
-  padding: var(--space-md);
-  border-radius: var(--radius-md);
-  border: 1px solid var(--primary-300);
-  background: var(--bg-primary);
-  color: var(--text-primary);
-  transition: all var(--transition-normal);
+/* Oversized circular arrow — hero scroll cue, section "go" buttons */
+.circ-lg {
+  width: var(--ctrl-lg);
+  height: var(--ctrl-lg);
+  font-size: clamp(1rem, 1.5vw, 1.35rem);
+  border-color: var(--line);
 }
 
-input:focus, textarea:focus, select:focus {
-  outline: none;
-  border-color: var(--accent-500);
-  box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.2);
+/* Scroll progress bar, pinned to the very top of the viewport */
+.scroll-progress {
+  position: fixed;
+  inset: 0 auto auto 0;
+  height: 2px;
+  width: 0;
+  background: var(--ink);
+  z-index: 999;
+  transition: width 0.1s linear;
 }
 
-/* Lists */
-ul, ol {
-  list-style: none;
+/* Splash while the first content request settles */
+.loading-screen {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 1.1rem;
+  background: var(--paper);
+  z-index: 9999;
 }
 
-/* Images */
-img {
-  max-width: 100%;
-  height: auto;
-  display: block;
+.loading-note {
+  font-size: var(--fs-label);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-mute);
+  text-align: center;
+  max-width: 30ch;
+  padding-inline: 1.5rem;
 }
 
-/* ===== Professional polish ===== */
-
-/* Anchor offset so the fixed header never covers a section's heading */
-section[id] { scroll-margin-top: 5.5rem; }
-
-/* Visible, consistent keyboard focus on every interactive element */
-:where(a, button, input, textarea, select, [tabindex]):focus-visible {
-  outline: 2px solid var(--accent-500);
-  outline-offset: 3px;
-  border-radius: 6px;
+.loading-spinner {
+  width: 30px;
+  height: 30px;
+  border: 2px solid var(--line);
+  border-top-color: var(--ink);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
 }
-/* Don't double up the ring on mouse focus */
-:where(a, button):focus:not(:focus-visible) { outline: none; }
 
-/* Branded text selection */
-::selection { background: rgba(var(--accent-rgb), 0.9); color: var(--on-accent); }
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
 
-/* Media is always block + rounded-friendly */
-img, svg, video { max-width: 100%; }
-
-/* Accessibility */
+/* Screen-reader only */
 .sr-only {
   position: absolute;
   width: 1px;
@@ -183,23 +408,19 @@ img, svg, video { max-width: 100%; }
   overflow: hidden;
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
-  border-width: 0;
+  border: 0;
 }
 
-.skip-link {
-  position: absolute;
-  top: -40px;
-  left: 6px;
-  background: var(--accent-500);
-  color: var(--on-accent);
-  font-weight: 600;
-  padding: 8px 14px;
-  text-decoration: none;
-  border-radius: 4px;
-  z-index: 10002;
-  transition: top 0.3s;
-}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 
-.skip-link:focus {
-  top: 6px;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

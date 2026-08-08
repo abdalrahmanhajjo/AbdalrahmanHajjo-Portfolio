@@ -1,151 +1,215 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { m, AnimatePresence } from 'framer-motion';
-import hero from '../data/hero.json';
-import iconMap from '../data/iconMap';
+import React from 'react';
+import { FaArrowDown, FaArrowRight, FaDownload, FaGithub, FaLinkedinIn, FaEnvelope } from 'react-icons/fa';
+import { m } from 'framer-motion';
+import { usePortfolio } from '../context/PortfolioContext';
+import { useEditMode } from '../context/EditModeContext';
+import EditableText from './edit/EditableText';
+import EditableImage from './edit/EditableImage';
+import { EditableChips } from './edit/ListControls';
 
-// Soft, staggered entrance for the intro stack.
-const container = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.1, delayChildren: 0.1 } },
-};
-const item = {
-  hidden: { opacity: 0, y: 22 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } },
-};
+const rise = (delay = 0) => ({
+  initial: { opacity: 0, y: 34 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.85, delay, ease: [0.16, 1, 0.3, 1] },
+});
 
 const Hero = () => {
-  const sectionRef = useRef(null);
-  const nameRef = useRef(null); // the giant name; cursor reveals the lime fill over it
-  const frame = useRef(0);      // pending rAF id, 0 = none
+  const { portfolio, updateField } = usePortfolio();
+  const { editMode } = useEditMode();
+  const hero = portfolio?.hero ?? {};
+  const profile = portfolio?.profile ?? {};
 
-  // Rotating "Building ___" phrase — whole phrases cross-fade, so the user
-  // never sees a half-typed word.
-  const [phrase, setPhrase] = useState(0);
-  useEffect(() => {
-    const id = setInterval(
-      () => setPhrase((i) => (i + 1) % hero.builds.length),
-      2600
-    );
-    return () => clearInterval(id);
-  }, []);
+  // The h1 is the person's name. It used to read "Explore my portfolio", which
+  // told neither a recruiter nor a search engine who this page is about.
+  const name = profile.name ?? portfolio?.site?.brand ?? 'Portfolio';
+  const [firstName, ...restName] = name.split(' ');
+  const lastName = restName.join(' ');
 
-  useEffect(() => () => cancelAnimationFrame(frame.current), []);
+  const role = profile.role ?? 'Full-Stack Web Developer';
+  const tagline = profile.tagline ?? hero.subtitle ?? '';
+  const image = hero.image ?? 'images/me-cutout.webp';
 
-  // Pointer drives two things, both written straight to the DOM (no React
-  // re-render) and coalesced to one rAF per frame:
-  //   --mx/--my : section-relative %, for the ambient lime glow
-  //   --nx/--ny : name-relative px, for the spotlight that paints the letters
-  const handlePointerMove = (e) => {
-    const { clientX, clientY } = e;
-    if (frame.current) return;
-    frame.current = requestAnimationFrame(() => {
-      frame.current = 0;
-      const sec = sectionRef.current;
-      if (sec) {
-        const r = sec.getBoundingClientRect();
-        sec.style.setProperty('--mx', `${((clientX - r.left) / r.width) * 100}%`);
-        sec.style.setProperty('--my', `${((clientY - r.top) / r.height) * 100}%`);
-      }
-      const name = nameRef.current;
-      if (name) {
-        const nr = name.getBoundingClientRect();
-        name.style.setProperty('--nx', `${clientX - nr.left}px`);
-        name.style.setProperty('--ny', `${clientY - nr.top}px`);
-      }
-    });
-  };
-
-  // Rest the spotlight near the centre of the name when the pointer leaves.
-  const resetSpotlight = () => {
-    const name = nameRef.current;
-    if (name) {
-      name.style.setProperty('--nx', '50%');
-      name.style.setProperty('--ny', '42%');
-    }
-  };
+  // The curated headline stack. Falls back to the leading skills of the first
+  // two groups if `profile.stack` is not set, so the block degrades to real
+  // technology names — never to category labels, which is what it used to show.
+  const tags =
+    profile.stack?.filter(Boolean) ??
+    (portfolio?.skills ?? [])
+      .slice(0, 2)
+      .flatMap((group) => (group.skills ?? []).slice(0, 4).map((s) => s.name))
+      .filter(Boolean);
 
   return (
-    <section
-      className="sr-hero"
-      id="home"
-      ref={sectionRef}
-      onPointerMove={handlePointerMove}
-      onPointerLeave={resetSpotlight}
-    >
-      {/* Reactive background: faint dot grid + a lime glow tracking the cursor */}
-      <div className="sr-grid" aria-hidden="true" />
-      <div className="sr-glow" aria-hidden="true" />
+    <section className="hero wrap" id="home" aria-labelledby="hero-title">
+      <m.p className="hero-role label" {...rise()}>
+        <EditableText
+          value={role}
+          onChange={(v) => updateField('profile.role', v)}
+          placeholder="Your role"
+        />
+      </m.p>
 
-      <m.div
-        className="container sr-wrap"
-        variants={container}
-        initial="hidden"
-        animate="show"
-      >
-        <m.div className="sr-eyebrow" variants={item}>
-          <span className="sr-dot" />
-          <span>{hero.badge}</span>
-        </m.div>
+      <m.h1 className="hero-title display h-mega" id="hero-title" {...rise(0.05)}>
+        <EditableText
+          as="span"
+          className="gt"
+          value={firstName}
+          onChange={(v) => updateField('profile.name', `${v} ${lastName}`.trim())}
+          placeholder="First name"
+        />
+        {lastName && (
+          <>
+            {/* The two halves are separate flex items on their own lines, so
+                there was no whitespace between them in the text layer: the
+                page's only h1 read "AbdalrahmanHajjo" to a screen reader, to
+                a search engine, and to anyone who copied it. This space is
+                absolutely positioned, so it restores the word break without
+                becoming a third flex item. */}
+            <span className="sr-only"> </span>
+            <EditableText
+              as="span"
+              className="gt"
+              value={lastName}
+              onChange={(v) => updateField('profile.name', `${firstName} ${v}`.trim())}
+              placeholder="Last name"
+            />
+          </>
+        )}
+      </m.h1>
 
-        {/* The hero device: an outlined name whose letters fill with lime
-            under a spotlight that follows the cursor. */}
-        <m.h1 className="sr-name" ref={nameRef} variants={item} aria-label="Abdalrahman Hajjo">
-          <span className="sr-name-base" aria-hidden="true">Abdalrahman Hajjo</span>
-          <span className="sr-name-fill" aria-hidden="true">Abdalrahman Hajjo</span>
-        </m.h1>
+      <div className="hero-band">
+        <m.div className="hero-col-left" {...rise(0.16)}>
+          {/* Availability and location: the two facts a recruiter checks first. */}
+          <ul className="hero-facts">
+            {profile.availability && (
+              <li className="hero-fact">
+                <span className="hero-fact-dot" aria-hidden="true" />
+                <EditableText
+                  value={profile.availability}
+                  onChange={(v) => updateField('profile.availability', v)}
+                  placeholder="Availability"
+                />
+              </li>
+            )}
+            {profile.location && (
+              <li className="hero-fact">
+                <EditableText
+                  value={
+                    profile.remote ? `${profile.location} · ${profile.remote}` : profile.location
+                  }
+                  onChange={(v) => updateField('profile.location', v)}
+                  placeholder="Location"
+                />
+              </li>
+            )}
+          </ul>
 
-        <m.div className="sr-tagline" variants={item}>
-          <span className="sr-tagline-lead">Full-stack developer in Tripoli, Lebanon.</span>
-          <span className="sr-tagline-build">
-            Building{' '}
-            <span className="sr-build">
-              <AnimatePresence mode="wait">
-                <m.span
-                  key={phrase}
-                  className="sr-build-word"
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-                >
-                  {hero.builds[phrase]}
-                </m.span>
-              </AnimatePresence>
-            </span>
-          </span>
-        </m.div>
-
-        <m.div className="sr-actions" variants={item}>
-          {hero.buttons.map((btn) => {
-            const Icon = iconMap[btn.icon];
-            return (
-              <a key={btn.label} href={btn.href} className={`btn btn-${btn.variant}`}>
-                {Icon && <Icon className="btn-icon" />}
-                <span>{btn.label}</span>
-                <span className="btn-hover-effect" />
-              </a>
-            );
-          })}
-        </m.div>
-
-        <m.div className="sr-social" variants={item}>
-          {hero.social.map((s) => {
-            const Icon = iconMap[s.icon];
-            return (
+          <div className="hero-cta">
+            <a href="#work" className="btn">
+              View my work
+              <FaArrowRight aria-hidden="true" />
+            </a>
+            {profile.resumeUrl && (
               <a
-                key={s.label}
-                href={s.href}
-                aria-label={s.label}
+                href={profile.resumeUrl}
+                className="btn btn-secondary"
                 target="_blank"
-                rel="noreferrer"
-                className="social-link"
+                rel="noopener noreferrer"
               >
-                {Icon && <Icon />}
+                <FaDownload aria-hidden="true" />
+                Resume
+                <span className="sr-only"> (opens in a new tab)</span>
               </a>
-            );
-          })}
+            )}
+          </div>
+
+          <ul className="hero-links">
+            {profile.github && (
+              <li>
+                <a className="hero-link" href={profile.github} target="_blank" rel="noopener noreferrer">
+                  <FaGithub aria-hidden="true" /> GitHub
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              </li>
+            )}
+            {profile.linkedin && (
+              <li>
+                <a className="hero-link" href={profile.linkedin} target="_blank" rel="noopener noreferrer">
+                  <FaLinkedinIn aria-hidden="true" /> LinkedIn
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              </li>
+            )}
+            {profile.email && (
+              <li>
+                <a className="hero-link" href={`mailto:${profile.email}`}>
+                  <FaEnvelope aria-hidden="true" /> {profile.email}
+                </a>
+              </li>
+            )}
+          </ul>
+
+          <a href="#about" className="circ circ-lg hero-scroll" aria-label="Scroll to about">
+            <FaArrowDown aria-hidden="true" />
+          </a>
         </m.div>
-      </m.div>
+
+        <m.figure
+          className="hero-figure"
+          initial={{ opacity: 0, y: 48 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1.05, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <EditableImage
+            src={image}
+            alt={`Portrait of ${name}`}
+            onChange={(v) => updateField('hero.image', v)}
+            fetchPriority="high"
+            decoding="async"
+          />
+        </m.figure>
+
+        <m.div className="hero-col-right" {...rise(0.24)}>
+          <EditableText
+            as="p"
+            className="lede hero-lede"
+            multiline
+            value={tagline}
+            onChange={(v) => updateField('profile.tagline', v)}
+            placeholder="What you build, in one sentence"
+          />
+
+          {/* In edit mode the block renders even when empty, and writes to
+              `profile.stack` explicitly. The displayed list falls back to the
+              leading skills of the first two groups, so an owner who edited
+              those derived tags would have been editing nothing — the value
+              is recomputed from the skills section on the next render. */}
+          {editMode ? (
+            <div className="hero-tags-wrap">
+              <h2 className="hero-tags-title label label-mute">Core stack</h2>
+              <EditableChips
+                path="profile.stack"
+                items={profile.stack ?? tags}
+                addLabel="tag"
+                placeholder="New tag"
+              />
+            </div>
+          ) : (
+            tags.length > 0 && (
+              <div className="hero-tags-wrap">
+                <h2 className="hero-tags-title label label-mute">Core stack</h2>
+                <ul className="hero-tags">
+                  {tags.map((tag) => (
+                    <li key={tag} className="hero-tag">
+                      {tag}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )
+          )}
+        </m.div>
+      </div>
     </section>
   );
 };

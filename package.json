@@ -9,18 +9,29 @@
     "build": "vite build",
     "preview": "vite preview",
     "predeploy": "npm run build",
-    "deploy": "gh-pages -d build"
+    "deploy": "gh-pages -d build",
+    "sync-seed": "node scripts/sync-seed.mjs",
+    "audit:a11y": "node scripts/audit/run.mjs",
+    "audit:a11y:mobile": "AUDIT_WIDTH=375 node scripts/audit/run.mjs",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix"
   },
   "dependencies": {
     "framer-motion": "^12.23.12",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
-    "react-icons": "^5.5.0",
-    "typed.js": "^2.1.0"
+    "react-icons": "^5.5.0"
   },
   "devDependencies": {
+    "@eslint/js": "^9.17.0",
     "@vitejs/plugin-react": "^4.3.4",
+    "eslint": "^9.17.0",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "eslint-plugin-react": "^7.37.3",
+    "eslint-plugin-react-hooks": "^5.1.0",
     "gh-pages": "^6.3.0",
+    "globals": "^15.14.0",
+    "jsdom": "^25.0.1",
     "vite": "^6.0.7"
   }
 }

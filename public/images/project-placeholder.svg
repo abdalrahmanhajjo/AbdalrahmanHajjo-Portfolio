@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img" aria-label="">
+  <defs>
+    <pattern id="ph-grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#0b0b0b" stroke-opacity="0.07" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="900" fill="#efeff1"/>
+  <rect width="1200" height="900" fill="url(#ph-grid)"/>
+  <g transform="translate(600 430)" fill="none" stroke="#0b0b0b" stroke-opacity="0.28" stroke-width="6">
+    <rect x="-130" y="-96" width="260" height="192" rx="14"/>
+    <circle cx="-58" cy="-30" r="24"/>
+    <path d="M-130 60l84-78 62 58 40-34 74 66" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="600" y="600" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="30" letter-spacing="4" fill="#6d6d6d">SCREENSHOT PENDING</text>
+</svg>

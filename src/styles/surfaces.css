@@ -1,0 +1,227 @@
+/* ==========================================================================
+   SURFACES — a different paper stock under every section
+   ==========================================================================
+
+   The page is one continuous white card, which reads as calm but also as
+   undifferentiated: scrolling from Experience into Education gives the eye no
+   signal that anything changed except the heading. This gives each section its
+   own surface, so the boundaries are felt rather than read.
+
+   Three rules keep it from becoming decoration:
+
+   1. **Monochrome.** Every pattern is ink at 3–5% alpha. The design system
+      reserves colour for meaning — what is a link, what has focus, what is
+      live, what matched a search — and a tinted section would spend that
+      signal on atmosphere.
+
+   2. **Barely there.** At these alphas you notice that the section changed
+      without being able to say what changed.
+
+   3. **Free.** Pure CSS gradients — no image requests, no extra bytes beyond
+      this file, no JavaScript, nothing to repaint on scroll.
+
+   Two signals, not one: adjacent sections differ in *pattern* and also in
+   *tone*, alternating between --paper and --paper-2. Either alone would do the
+   job; together the seam is unmissable even at a glance.
+
+   Order down the page (App.jsx):
+     home → marquee → about → work → skills → experience → education
+     → credentials → contact
+   ========================================================================== */
+
+/* ── Pattern strength ─────────────────────────────────────────────────────
+   Two tokens, because the safe ceiling depends on what is behind them.
+
+   A pattern line sits *under* the text, so the true background of a glyph is
+   the darkest pixel it can land on — the line itself, not the section fill.
+   The binding case is --ink-mute (#6d6d6d), the lightest colour on this page
+   that sits directly on a section surface, against the 4.5:1 AA floor:
+
+       --ink-mute on --paper   #ffffff   5.17:1  → texture may take it to 4.5
+                                                   at alpha 0.063
+       --ink-mute on --paper-2 #f7f7f8   4.83:1  → far less headroom;
+                                                   ceiling is alpha 0.035
+
+   The values below sit under both ceilings with margin. Raising either past
+   its documented cap fails AA — the numbers are measured, not estimated.
+
+   (--ink-quiet #767676 is lighter still, but its only use is the skills search
+   placeholder, which sits on the input's own solid fill and never on a section
+   texture. Worth knowing it is already 4.24:1 there on --paper-2, i.e. below
+   AA before any of this — a pre-existing issue, not one introduced here.) */
+:root {
+  --tex-on-paper:  rgba(11, 11, 11, 0.05);  /* cap 0.063 */
+  --tex-on-tint:   rgba(11, 11, 11, 0.028); /* cap 0.035 */
+  /* The dark contact block inverts: ink on night would be invisible. */
+  --tex-on-night:  rgba(255, 255, 255, 0.05);
+}
+
+/* A hairline where the stock changes. `box-shadow` rather than `border-top`
+   because it cannot affect layout — no section shifts by a pixel, and no
+   existing padding needs adjusting. Listed by id: the sections are not all
+   siblings of one class (the hero is `.hero`, the footer is `.footer`), so a
+   `.section + .section` selector would silently skip the two seams that
+   matter most. */
+#about,
+#work,
+#skills,
+#experience,
+#education,
+#credentials,
+#contact {
+  box-shadow: inset 0 1px 0 0 var(--line-faint);
+}
+
+/* ── Hero — a light source, not a pattern ────────────────────────────────
+   The hero already carries the portrait and the largest type on the page, so
+   a repeating texture would compete with both. A single wide radial instead:
+   it lifts the top of the page and falls off before it reaches the headline. */
+#home {
+  background-color: var(--paper);
+  background-image: radial-gradient(
+    120% 70% at 50% -10%,
+    rgba(11, 11, 11, 0.05) 0%,
+    transparent 60%
+  );
+}
+
+/* ── About — dot grid ────────────────────────────────────────────────────
+   Regular, quiet, and the most paper-like of the set. This section is the
+   longest run of prose on the page, so its texture is the least directional:
+   nothing in it pulls the eye along a line and away from the sentence. */
+#about {
+  background-color: var(--paper-2);
+  background-image: radial-gradient(var(--tex-on-tint) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* ── Featured work — horizontal rules ────────────────────────────────────
+   Ruled paper, under a section that is literally a numbered list of ruled
+   rows. The 9px rhythm is deliberately not a multiple of the line-height, so
+   it never aligns with the text and reads as stock rather than as underline. */
+#work {
+  background-color: var(--paper);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    var(--tex-on-paper) 0 1px,
+    transparent 1px 9px
+  );
+}
+
+/* ── Technical expertise — diagonal hatch ────────────────────────────────
+   The one section with no prose to speak of: a list of names and a search
+   field, so it can carry the most active texture without fighting anything. */
+#skills {
+  background-color: var(--paper-2);
+  background-image: repeating-linear-gradient(
+    45deg,
+    var(--tex-on-tint) 0 1px,
+    transparent 1px 11px
+  );
+}
+
+/* ── Experience — blueprint grid ─────────────────────────────────────────
+   Two axes, so the section reads as plotted rather than printed. It sits under
+   a timeline whose own rules are horizontal; the vertical lines are what make
+   the grid legible as a grid rather than as more of the same. */
+#experience {
+  background-color: var(--paper);
+  background-image:
+    repeating-linear-gradient(to right, var(--tex-on-paper) 0 1px, transparent 1px 34px),
+    repeating-linear-gradient(to bottom, var(--tex-on-paper) 0 1px, transparent 1px 34px);
+}
+
+/* ── Education — concentric arcs ─────────────────────────────────────────
+   The only curved texture on the page, anchored above the top edge so the
+   rings spread downward and outward. Education and Experience share the
+   timeline component, and this is what keeps them from reading as one long
+   section that changed its mind about the heading. */
+#education {
+  background-color: var(--paper-2);
+  background-image: repeating-radial-gradient(
+    circle at 50% -5%,
+    transparent 0 46px,
+    var(--tex-on-tint) 46px 47px
+  );
+}
+
+/* ── Certifications — cross-hatch ────────────────────────────────────────
+   The densest of the set, and the last light section before the dark contact
+   block, so the page darkens by degrees rather than in one step. */
+#credentials {
+  background-color: var(--paper);
+  background-image:
+    repeating-linear-gradient(45deg, var(--tex-on-paper) 0 1px, transparent 1px 14px),
+    repeating-linear-gradient(-45deg, var(--tex-on-paper) 0 1px, transparent 1px 14px);
+}
+
+/* ── Contact — inverted hatch on night ───────────────────────────────────
+   The same hatch as Certifications, mirrored in angle and inverted in colour,
+   so the darkest block on the page still has a surface rather than being a
+   void. Only `background-image` is set here: `.footer` owns the fill, and
+   restating it would mean two places to change --night.
+
+   No contrast cap needed. Lightening #0a0a0a by 5% white gives #151515, and
+   the lightest text in this block measures 9.31:1 against it. */
+#contact {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--tex-on-night) 0 1px,
+    transparent 1px 14px
+  );
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   Accessibility and output modes
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* Someone who has asked their OS for more contrast has asked for less of
+   exactly this. Flatten every section to plain paper. */
+@media (prefers-contrast: more) {
+  #home,
+  #about,
+  #work,
+  #skills,
+  #experience,
+  #education,
+  #credentials {
+    background-image: none;
+    background-color: var(--paper);
+  }
+
+  #contact {
+    background-image: none;
+  }
+}
+
+/* Forced-colours mode replaces the palette outright; a decorative gradient
+   there is at best ignored and at worst a smear behind system-coloured text. */
+@media (forced-colors: active) {
+  #home,
+  #about,
+  #work,
+  #skills,
+  #experience,
+  #education,
+  #credentials,
+  #contact {
+    background-image: none;
+  }
+}
+
+/* Printers render 3%-alpha hatching as visible grey mud, and it costs ink for
+   something that was only ever meant to be felt on a screen. */
+@media print {
+  #home,
+  #about,
+  #work,
+  #skills,
+  #experience,
+  #education,
+  #credentials,
+  #contact {
+    background-image: none;
+    background-color: #fff;
+    box-shadow: none;
+  }
+}

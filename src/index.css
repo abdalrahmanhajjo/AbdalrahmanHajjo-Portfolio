@@ -1,13 +1,12 @@
+/* Kept intentionally minimal — the real cascade starts at styles/variables.css,
+   which App.jsx imports in order. Only pre-boot defaults belong here so the
+   very first paint (before the app stylesheets parse) is not a white flash of
+   Times New Roman. */
+
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
+  background: #e8e9ec;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-}
-
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
 }

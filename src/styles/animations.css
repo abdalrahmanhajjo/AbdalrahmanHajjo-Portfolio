@@ -1,184 +1,69 @@
-/* Keyframe Animations */
-@keyframes float {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  33% { transform: translateY(-20px) rotate(120deg); }
-  66% { transform: translateY(20px) rotate(240deg); }
-}
+/* ==========================================================================
+   Motion — scroll reveals and small entrance choreography
+   Framer Motion handles the hero and card entrances; these classes cover the
+   sections driven by the IntersectionObserver in hooks/useScrollReveal.
+   ========================================================================== */
 
-@keyframes pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.5; }
-}
-
-@keyframes spin {
-  to { transform: rotate(360deg); }
-}
-
-@keyframes typeIn {
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-@keyframes slideInUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes countUp {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes projectCardEnter {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes contactMethodEnter {
-  from {
-    opacity: 0;
-    transform: translateX(-20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-@keyframes skillCardEnter {
-  from {
-    opacity: 0;
-    transform: translateY(30px) scale(0.98);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-/* ===== Scroll reveal (data-aos) — driven by useScrollReveal ===== */
-/* Scoped under .aos-ready so content stays visible if JS never runs. */
-.aos-ready [data-aos] {
+.reveal-ready [data-reveal] {
   opacity: 0;
-  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-              transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateY(26px);
+  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
   will-change: opacity, transform;
 }
-.aos-ready [data-aos="fade-up"] { transform: translateY(34px); }
-.aos-ready [data-aos="fade-right"] { transform: translateX(-46px); }
-.aos-ready [data-aos="fade-left"] { transform: translateX(46px); }
-.aos-ready [data-aos].aos-animate {
+
+.reveal-ready [data-reveal].is-visible {
   opacity: 1;
-  transform: translate(0, 0);
+  transform: none;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .aos-ready [data-aos] { transition: none; }
-}
-
-/* Animation Classes */
-.animate-slide-in-up {
-  animation: slideInUp 0.6s ease forwards;
-}
-
-.animate-fade-in {
-  animation: fadeIn 0.8s ease forwards;
-}
-
-.floating-element {
-  animation: float 6s ease-in-out infinite;
-}
-
-.floating-element:nth-child(1) {
-  animation-delay: 0s;
-}
-
-.floating-element:nth-child(2) {
-  animation-delay: 2s;
-}
-
-.floating-element:nth-child(3) {
-  animation-delay: 4s;
-}
-
-.code-line {
+/* Stagger children of a revealed block */
+.reveal-ready [data-reveal-stagger] > * {
   opacity: 0;
-  animation: typeIn 0.5s ease forwards;
+  transform: translateY(18px);
+  transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
 }
 
-.code-line:nth-child(1) { animation-delay: 1s; }
-.code-line:nth-child(2) { animation-delay: 1.5s; }
-.code-line:nth-child(3) { animation-delay: 2s; }
-.code-line:nth-child(4) { animation-delay: 2.5s; }
-
-.skill-card {
-  animation: skillCardEnter 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+.reveal-ready [data-reveal-stagger].is-visible > * {
+  opacity: 1;
+  transform: none;
 }
 
-.skill-card:nth-child(1) { animation-delay: 0.1s; }
-.skill-card:nth-child(2) { animation-delay: 0.2s; }
-.skill-card:nth-child(3) { animation-delay: 0.3s; }
-.skill-card:nth-child(4) { animation-delay: 0.4s; }
+.reveal-ready [data-reveal-stagger].is-visible > *:nth-child(1) { transition-delay: 0.04s; }
+.reveal-ready [data-reveal-stagger].is-visible > *:nth-child(2) { transition-delay: 0.10s; }
+.reveal-ready [data-reveal-stagger].is-visible > *:nth-child(3) { transition-delay: 0.16s; }
+.reveal-ready [data-reveal-stagger].is-visible > *:nth-child(4) { transition-delay: 0.22s; }
+.reveal-ready [data-reveal-stagger].is-visible > *:nth-child(5) { transition-delay: 0.28s; }
+.reveal-ready [data-reveal-stagger].is-visible > *:nth-child(6) { transition-delay: 0.34s; }
 
-.project-card {
-  animation: projectCardEnter 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-.project-card:nth-child(1) { animation-delay: 0.1s; }
-.project-card:nth-child(2) { animation-delay: 0.2s; }
-.project-card:nth-child(3) { animation-delay: 0.3s; }
-
-.contact-method {
-  animation: contactMethodEnter 0.6s ease-out forwards;
-}
-
-.contact-method:nth-child(1) { animation-delay: 0.1s; }
-.contact-method:nth-child(2) { animation-delay: 0.3s; }
-.contact-method:nth-child(3) { animation-delay: 0.5s; }
-
-.stat-card {
+/* Legacy hook: the old markup used data-aos for the same purpose. */
+.reveal-ready [data-aos] {
   opacity: 0;
-  animation: countUp 0.6s ease forwards;
+  transform: translateY(26px);
+  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
 }
 
-.stat-card:nth-child(1) { animation-delay: 0.1s; }
-.stat-card:nth-child(2) { animation-delay: 0.3s; }
-.stat-card:nth-child(3) { animation-delay: 0.5s; }
-.stat-card:nth-child(4) { animation-delay: 0.7s; }
+[data-aos].aos-animate,
+[data-aos].is-visible {
+  opacity: 1;
+  transform: none;
+}
 
-/* ===== Performance: skip rendering offscreen sections =====
-   Applied only to sections that already clip overflow, so paint
-   containment introduces no visual change. The remembered size keeps
-   the scrollbar stable once a section has rendered once. */
-.stats-section,
+/* Skip painting long offscreen blocks until they approach the viewport. */
 .footer {
   content-visibility: auto;
-  contain-intrinsic-size: auto 400px;
+  contain-intrinsic-size: auto 600px;
 }
 
-/* Honor reduced-motion for the continuously-running decorative loops. */
 @media (prefers-reduced-motion: reduce) {
-  .floating-element,
-  .character-card,
-  .ai-fab-pulse,
-  .badge-dot { animation: none !important; }
+  [data-reveal],
+  [data-reveal-stagger] > *,
+  [data-aos] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .ticker-track {
+    animation: none !important;
+  }
 }

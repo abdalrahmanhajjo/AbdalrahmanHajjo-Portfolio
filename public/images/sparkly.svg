@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img" aria-label="Sparkly — full-stack online course platform">
+  <defs>
+    <linearGradient id="sp-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#141414"/>
+      <stop offset="100%" stop-color="#0a0a0a"/>
+    </linearGradient>
+    <pattern id="sp-grid" width="60" height="60" patternUnits="userSpaceOnUse">
+      <path d="M60 0H0V60" fill="none" stroke="#ffffff" stroke-opacity="0.055" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="750" fill="url(#sp-bg)"/>
+  <rect width="1200" height="750" fill="url(#sp-grid)"/>
+
+  <!-- Course curriculum motif: a stack of accordion rows, one expanded -->
+  <g transform="translate(660 150)" fill="none" stroke="#ffffff">
+    <rect x="0" y="0" width="420" height="64" rx="10" stroke-opacity="0.22"/>
+    <rect x="0" y="80" width="420" height="180" rx="10" stroke-opacity="0.42" fill="#ffffff" fill-opacity="0.05"/>
+    <g stroke-opacity="0.3" stroke-width="6" stroke-linecap="round">
+      <path d="M28 126h150"/><path d="M28 158h250"/><path d="M28 190h200"/><path d="M28 222h120"/>
+    </g>
+    <rect x="0" y="276" width="420" height="64" rx="10" stroke-opacity="0.22"/>
+    <rect x="0" y="356" width="420" height="64" rx="10" stroke-opacity="0.16"/>
+  </g>
+
+  <!-- Sticky purchase panel motif -->
+  <g transform="translate(660 596)">
+    <rect x="0" y="0" width="200" height="52" rx="26" fill="#ffffff" fill-opacity="0.9"/>
+    <rect x="216" y="0" width="204" height="52" rx="26" fill="none" stroke="#ffffff" stroke-opacity="0.35"/>
+  </g>
+
+  <text x="96" y="300" font-family="Poppins, DM Sans, system-ui, sans-serif" font-size="34" letter-spacing="6" fill="#9b9b9b">FULL-STACK PLATFORM</text>
+  <text x="92" y="416" font-family="Poppins, DM Sans, system-ui, sans-serif" font-size="132" font-weight="700" fill="#ffffff">Sparkly</text>
+  <text x="96" y="474" font-family="Inter, system-ui, sans-serif" font-size="30" fill="#b5b5b5">Online course platform</text>
+
+  <g font-family="JetBrains Mono, ui-monospace, monospace" font-size="24" fill="#7f7f7f">
+    <text x="96" y="566">Vue 3 · NestJS · MongoDB</text>
+    <text x="96" y="606">Stripe · Zod · Playwright</text>
+  </g>
+
+  <line x1="96" y1="646" x2="520" y2="646" stroke="#ffffff" stroke-opacity="0.14"/>
+</svg>

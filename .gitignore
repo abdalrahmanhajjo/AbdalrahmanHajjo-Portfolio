@@ -18,6 +18,7 @@
 
 # misc
 .DS_Store
+.env
 .env.local
 .env.development.local
 .env.test.local
@@ -26,3 +27,13 @@
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# a11y audit build output
+/scripts/audit/dist
+
+# Separate projects that live in this folder but are not part of the portfolio.
+# They keep their own package.json / deploy config and belong in their own
+# repos; ignoring them here keeps this repo to one deployable app.
+/vue-nest-academy
+/docker-lab.html
+/Internship_Program_Presentation.html

@@ -1,218 +1,158 @@
+/* ==========================================================================
+   Design tokens — editorial system, monochrome with one accent
+   Single light theme. Contrast and type size still carry the hierarchy; the
+   accent is a signal, not decoration. See the accent block below for the rule
+   about where it may and may not appear.
+   ========================================================================== */
+
 :root {
-  /* ========== Color System ========== */
-  /* Primary Color Palette */
-  --primary-50: #f8fafc;
-  --primary-100: #f1f5f9;
-  --primary-200: #e2e8f0;
-  --primary-300: #cbd5e1;
-  --primary-400: #94a3b8;
-  --primary-500: #64748b;
-  --primary-600: #475569;
-  --primary-700: #334155;
-  --primary-800: #1e293b;
-  --primary-900: #0f172a;
-  --primary-950: #020617;
-  
-  /* Accent Color Palette — ONE accent (signal lime). No second hue. */
-  --accent-50: #f7fde0;
-  --accent-100: #eefabd;
-  --accent-200: #e3f78f;
-  --accent-300: #d8f55a;
-  --accent-400: #d1f43a;
-  --accent-500: #c9f31d;
-  --accent-600: #a8cc12;
-  --accent-700: #7f9a10;
-  --accent-800: #627513;
-  --accent-900: #4f5d15;
-  --accent-950: #2b3406;
+  /* ── Ink (foreground) ─────────────────────────────────────────────────── */
+  --ink:        #0b0b0b;   /* 18.9:1 on paper */
+  --ink-soft:   #2e2e2e;   /* 13.6:1 — labels, lede            */
+  --ink-mute:   #6d6d6d;   /*  5.2:1 — supporting text (AA)    */
+  --ink-quiet:  #767676;   /*  4.5:1 — the lightest legal text */
+  --ink-faint:  #9b9b9b;   /*  2.8:1 — DECORATIVE ONLY, never text */
 
-  /* RGB channel of --accent-500, for translucent accents (glows, underlines) */
-  --accent-rgb: 201, 243, 29;
+  /* ── Paper (background) ───────────────────────────────────────────────── */
+  --paper:        #ffffff;
+  --paper-2:      #f7f7f8;
+  --paper-3:      #efeff1;
+  --backdrop:     #e8e9ec;   /* outside the rounded page shell */
+  --night:        #0a0a0a;   /* the dark "let's talk" block */
+  --night-2:      #141414;
 
-  /* Lime is bright — text sitting ON an accent fill must be near-black. */
-  --on-accent: #0c0d08;
-  
-  /* Extended Color System */
-  --success-500: #10b981;
-  --warning-500: #f59e0b;
-  --error-500: #ef4444;
-  --info-500: #06b6d4;
-  
-  /* Semantic Backgrounds */
-  --bg-primary: #fbfcfe;
-  --bg-secondary: #f1f4f9;
-  --bg-tertiary: #e7edf5;
-  --bg-card: #ffffff;
-  --bg-overlay: rgba(10, 14, 22, 0.5);
+  /* ── Accent — none. The page is monochrome ────────────────────────────
+     This was vermilion (#C63500), used where colour carried meaning the
+     greyscale could not: what is a link, what has focus, what is live, what is
+     open, what matched a search. The hue is gone; the *job* is not. Every one
+     of those states still has to be distinguishable, so each now carries its
+     signal in weight, fill, underline or position instead — which is what
+     WCAG 1.4.1 asks for anyway. Colour was never allowed to be the only
+     channel here, so removing it costs nothing that was load-bearing.
 
-  /* RGB channels for translucent surfaces (header, buttons) */
-  --bg-rgb: 251, 252, 254;
-  --text-rgb: 12, 17, 29;
-  
-  /* Semantic Text */
-  --text-primary: var(--primary-900);
-  --text-secondary: var(--primary-700);
-  --text-tertiary: var(--primary-500);
-  --text-heading: var(--primary-950);
-  --text-inverse: #ffffff;
-  --text-muted: var(--primary-400);
-  
-  /* Borders */
-  --border-light: 1px solid rgba(12, 17, 29, 0.09);
-  --border-medium: 1px solid rgba(12, 17, 29, 0.16);
-  --border-dark: 1px solid rgba(12, 17, 29, 0.28);
-  --border-radius: var(--radius-md);
+     Emphasis in a monochrome system reads as *darker*. That inverts the old
+     scale: the resting state is one step off black so that hover still has
+     somewhere to go, preserving the original rule that a hover must never
+     reduce contrast.
 
-  /* Special Effects — solid lime fill (pair with --on-accent text) */
-  --bg-accent: var(--accent-500);
-  --bg-glass: rgba(255, 255, 255, 0.72);
-  --bg-glass-strong: rgba(255, 255, 255, 0.9);
-  --bg-noise: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
-  
-  /* ========== Spacing System ========== */
-  --space-3xs: 0.125rem;
-  --space-2xs: 0.25rem;
-  --space-xs: 0.5rem;
-  --space-sm: 0.75rem;
-  --space-md: 1rem;
-  --space-lg: 1.5rem;
-  --space-xl: 2rem;
-  --space-2xl: 3rem;
-  --space-3xl: 4rem;
-  --space-4xl: 6rem;
-  --space-5xl: 8rem;
-  
-  /* ========== Typography ========== */
-  --font-display: 'DM Sans', sans-serif;
-  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+     Measured against the surface each is actually used on:
 
-  --text-xs: 0.75rem;
-  --text-sm: 0.875rem;
-  --text-base: 1rem;
-  --text-lg: 1.125rem;
-  --text-xl: 1.25rem;
-  --text-2xl: 1.5rem;
-  --text-3xl: 1.875rem;
-  --text-4xl: 2.25rem;
-  --text-5xl: 3rem;
-  --text-6xl: 3.75rem;
-  
-  --line-height-xs: 1;
-  --line-height-sm: 1.25;
-  --line-height-md: 1.5;
-  --line-height-lg: 1.75;
-  
-  --letter-spacing-tight: -0.025em;
-  --letter-spacing-normal: 0;
-  --letter-spacing-wide: 0.025em;
-  
-  /* ========== Border Radius ========== */
-  --radius-xs: 0.125rem;
-  --radius-sm: 0.25rem;
-  --radius-md: 0.5rem;
-  --radius-lg: 0.75rem;
-  --radius-xl: 1rem;
-  --radius-2xl: 1.5rem;
-  --radius-3xl: 2rem;
-  --radius-full: 9999px;
-  --radius-pill: 9999px;
-  
-  /* ========== Shadows — tinted toward slate, never pure black ========== */
-  --shadow-xs: 0 1px 2px 0 rgb(12 17 29 / 0.06);
-  --shadow-sm: 0 2px 6px -1px rgb(12 17 29 / 0.08), 0 1px 2px -1px rgb(12 17 29 / 0.06);
-  --shadow-md: 0 8px 18px -6px rgb(12 17 29 / 0.12), 0 2px 6px -3px rgb(12 17 29 / 0.08);
-  --shadow-lg: 0 16px 32px -10px rgb(12 17 29 / 0.14), 0 6px 12px -6px rgb(12 17 29 / 0.1);
-  --shadow-xl: 0 28px 50px -14px rgb(12 17 29 / 0.18), 0 10px 18px -10px rgb(12 17 29 / 0.12);
-  --shadow-2xl: 0 40px 70px -20px rgb(12 17 29 / 0.28);
+       --accent         #2e2e2e   13.58:1 on paper, 12.68 on paper-2,
+                                  11.83 on paper-3, 11.19 on backdrop.
+                                  White on it is 13.58:1 for filled badges.
+                                  Over the section textures: 12.24 worst case.
+       --accent-hover   #0b0b0b   19.68:1 on paper — darker than the resting
+                                  state, so hovering always increases contrast
+       --accent-bright  #ffffff   for the dark contact block only: 19.80:1 on
+                                  --night. The name is kept because "bright"
+                                  still describes its job — the light end of
+                                  the scale, used where the surface is dark.
+       --accent-tint    #e9e9eb   wash for search highlights and open rows.
+                                  1.21:1 against paper, so it is visible as a
+                                  band without competing with text; ink on it
+                                  is 16.23:1.
 
-  --shadow-inner: inset 0 2px 4px 0 rgb(12 17 29 / 0.05);
-  --shadow-accent: 0 0 0 3px rgba(var(--accent-rgb), 0.3);
-  --shadow-glow: 0 12px 30px -10px rgba(var(--accent-rgb), 0.45);
-  
-  /* ========== Transitions & Animations ========== */
-  --transition-fast: 100ms ease;
-  --transition-normal: 200ms ease;
-  --transition-slow: 300ms ease;
-  --transition-bounce: 500ms cubic-bezier(0.68, -0.55, 0.265, 1.55);
-  
-  --animation-pulse: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-  --animation-spin: spin 1s linear infinite;
-  
-  /* ========== Layout ========== */
-  --container-max: 1440px;
-  --container-padding: var(--space-xl);
-  --header-height: 5rem;
-  --section-padding: var(--space-3xl);
-  --grid-gap: var(--space-md);
-  
-  /* ========== Z-Index ========== */
-  --z-below: -1;
-  --z-base: 1;
-  --z-dropdown: 10;
-  --z-sticky: 20;
-  --z-modal: 30;
-  --z-popover: 40;
-  --z-tooltip: 50;
-  --z-toast: 60;
+     The old note about --backdrop no longer applies: at 11.19:1 the accent is
+     now legal as text on every surface on the page, including the backdrop. */
+  /* Yes, --accent and --ink-soft are now the same value. They are kept apart
+     because they answer different questions: --ink-soft is "how dark is this
+     text", --accent is "this element is a link / live / open / matched". They
+     will diverge again the moment anyone reintroduces a hue, and every rule
+     that means the second thing already says --accent. */
+  --accent:        #2e2e2e;
+  --accent-hover:  #0b0b0b;
+  --accent-bright: #ffffff;
+  --accent-tint:   #e9e9eb;
+  /* Focus rings need 3:1 against *adjacent* colours, not just the page. */
+  --accent-ring:   rgba(11, 11, 11, 0.38);
+
+  /* ── Lines ────────────────────────────────────────────────────────────── */
+  --line:        rgba(11, 11, 11, 0.13);
+  /* Borders that define an interactive control must clear 3:1 for WCAG 1.4.11
+     (non-text contrast). 0.28 alpha rendered ~#b9b9b9 = 1.96:1 and failed. */
+  --line-strong: rgba(11, 11, 11, 0.45);
+  --line-faint:  rgba(11, 11, 11, 0.07);
+  --line-invert: rgba(255, 255, 255, 0.22);
+
+  /* ── Gradient text ramps ──────────────────────────────────────────────
+     The signature effect: display type fades to grey at both ends. */
+  /* The faded ends are still text and must stay legible. Endpoints are pinned
+     to the WCAG threshold for the size they are used at, not chosen by eye:
+       #8f8f8f on #fff    = 3.2:1  → large display text only (>=24px)
+       #7a7a7a on #0a0a0a = 4.6:1  → small text on the dark block
+     Anything below display size uses a solid colour instead of a ramp. */
+  --ramp-light: linear-gradient(
+    90deg,
+    #8f8f8f 0%,
+    #0b0b0b 26%,
+    #0b0b0b 74%,
+    #8f8f8f 100%
+  );
+  --ramp-dark: linear-gradient(
+    90deg,
+    #7a7a7a 0%,
+    #ffffff 26%,
+    #ffffff 74%,
+    #7a7a7a 100%
+  );
+  /* Short ramp for words that sit alone (section headings) */
+  --ramp-short: linear-gradient(90deg, #8f8f8f 0%, #0b0b0b 42%, #0b0b0b 100%);
+
+  /* ── Type ─────────────────────────────────────────────────────────────── */
+  --font-display: 'Poppins', 'DM Sans', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Fluid display sizes — the hero headline is intentionally enormous */
+  --fs-mega:  clamp(3.1rem, 12.2vw, 11.5rem);
+  --fs-h1:    clamp(2.4rem, 7.2vw, 6.2rem);
+  --fs-h2:    clamp(1.9rem, 5vw, 4.1rem);
+  --fs-h3:    clamp(1.15rem, 2.1vw, 1.7rem);
+  /* Body copy never drops below 16px. The old scale bottomed out at 14.4px
+     and was being used for multi-sentence paragraphs. */
+  --fs-prose: clamp(1rem, 0.97rem + 0.22vw, 1.125rem);   /* 16 → 18px  */
+  --fs-body:  clamp(1rem, 0.98rem + 0.12vw, 1.0625rem);  /* 16 → 17px  */
+  --fs-label: clamp(0.8125rem, 0.79rem + 0.12vw, 0.875rem); /* 13 → 14px */
+  --fs-micro: 0.75rem;                                   /* 12px, non-essential */
+
+  /* ── Rhythm ───────────────────────────────────────────────────────────── */
+  --shell-max: 1440px;
+  --gutter: clamp(1.25rem, 4.2vw, 5.2rem);
+  --section-y: clamp(4.5rem, 9vw, 9.5rem);
+
+  /* ── Shape ────────────────────────────────────────────────────────────── */
+  --r-shell: clamp(14px, 1.7vw, 26px);
+  --r-pill: 999px;
+  --r-card: 14px;
+  /* 44px floor: WCAG 2.2 AA target size is 24px, but 44px is the usable
+     minimum for touch and costs nothing here. */
+  --ctrl: clamp(44px, 3.1vw, 48px);       /* circular icon button */
+  --ctrl-lg: clamp(58px, 5.4vw, 82px);    /* big circular arrow */
+
+  /* ── Motion ───────────────────────────────────────────────────────────── */
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --t-fast: 0.22s var(--ease);
+  --t-mid: 0.42s var(--ease);
+  --t-slow: 0.7s var(--ease);
+
+  /* ── Elevation ────────────────────────────────────────────────────────── */
+  --shadow-shell: 0 40px 90px -30px rgba(10, 12, 20, 0.28),
+                  0 2px 10px rgba(10, 12, 20, 0.05);
+  --shadow-soft: 0 18px 40px -22px rgba(10, 12, 20, 0.35);
+
+  /* Legacy aliases — the edit-mode UI and a few utility rules still
+     reference these names, so keep them pointing at the new palette. */
+  --accent-500: var(--ink);
+  --text-primary: var(--ink);
+  --text-secondary: var(--ink-mute);
+  --bg-primary: var(--paper);
+  --border-color: var(--line);
 }
 
-/* ========== Dark Mode ========== */
-[data-theme="dark"] {
-  /* Color System — Noxfolio-style near-black, neutral surfaces */
-  --bg-primary: #131313;
-  --bg-secondary: #1f1f1f;
-  --bg-tertiary: #262626;
-  --bg-card: #1a1a1a;
-  --bg-overlay: rgba(0, 0, 0, 0.72);
-
-  /* RGB channels for translucent surfaces (header, buttons) */
-  --bg-rgb: 19, 19, 19;
-  --text-rgb: 255, 255, 255;
-
-  --text-primary: rgba(255, 255, 255, 0.72);
-  --text-secondary: rgba(255, 255, 255, 0.6);
-  --text-tertiary: rgba(255, 255, 255, 0.42);
-  --text-heading: #ffffff;
-  --text-inverse: #070707;
-  --text-muted: rgba(255, 255, 255, 0.35);
-
-  /* Borders */
-  --border-light: 1px solid rgba(255, 255, 255, 0.09);
-  --border-medium: 1px solid rgba(255, 255, 255, 0.16);
-  --border-dark: 1px solid rgba(255, 255, 255, 0.26);
-
-  /* Special Effects */
-  --bg-glass: rgba(255, 255, 255, 0.045);
-  --bg-glass-strong: rgba(255, 255, 255, 0.08);
-
-  /* Shadows — deeper in dark, still slate-tinted */
-  --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.4);
-  --shadow-sm: 0 2px 6px -1px rgb(0 0 0 / 0.5), 0 1px 2px -1px rgb(0 0 0 / 0.4);
-  --shadow-md: 0 8px 18px -6px rgb(0 0 0 / 0.55), 0 2px 6px -3px rgb(0 0 0 / 0.45);
-  --shadow-lg: 0 16px 32px -10px rgb(0 0 0 / 0.6), 0 6px 12px -6px rgb(0 0 0 / 0.5);
-  --shadow-xl: 0 28px 50px -14px rgb(0 0 0 / 0.65), 0 10px 18px -10px rgb(0 0 0 / 0.55);
-
-  --shadow-inner: inset 0 2px 4px 0 rgb(0 0 0 / 0.3);
-}
-
-/* ========== Animations ========== */
-@keyframes pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.5; }
-}
-
-@keyframes spin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-/* ========== Media Queries ========== */
-@media (prefers-reduced-motion: reduce) {
-  :root {
-    --transition-fast: 0ms;
-    --transition-normal: 0ms;
-    --transition-slow: 0ms;
-    --transition-bounce: 0ms;
-  }
+/* The site is light-only by design, but older markup still stamps a
+   data-theme attribute on <html>. Pin both values to the same palette so a
+   stale localStorage entry can never produce a half-dark page. */
+[data-theme='dark'],
+[data-theme='light'] {
+  color-scheme: light;
 }

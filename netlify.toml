@@ -1,0 +1,41 @@
+# Netlify build settings, in the repo rather than in the dashboard.
+#
+# Two reasons this file exists instead of typing the same values into the UI:
+# a fresh deploy (or a colleague, or you in a year) gets the correct settings
+# with no memory involved, and a change to them shows up in the diff.
+#
+# SPA routing lives in public/_redirects (`/* /index.html 200`), which Vite
+# copies into the publish directory. It is deliberately not repeated here —
+# netlify.toml redirects take precedence over _redirects, so two copies of the
+# same rule is one place too many for them to disagree.
+
+[build]
+  # `vite build`. The output directory is `build`, not the Vite default `dist`
+  # — see the note in vite.config.js about keeping existing hosts working.
+  command = "npm run build"
+  publish = "build"
+
+[build.environment]
+  # Pin the major version. Netlify's default tracks their current LTS and has
+  # moved under projects before, which turns an unrelated deploy into a build
+  # failure with no local reproduction.
+  NODE_VERSION = "22"
+
+# VITE_API_URL is intentionally NOT set here. It differs per context (the
+# production API, a staging API, localhost) and putting it in the repo would
+# bake one environment's URL into every build. Set it in
+# Site settings → Environment variables.
+
+# Long-cache the fingerprinted assets. Vite hashes these filenames, so a new
+# build produces new names and an immutable cache can never serve a stale one.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# index.html must never be cached: it is the file that points at the hashed
+# assets, so a cached copy pins a visitor to an old build indefinitely.
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"

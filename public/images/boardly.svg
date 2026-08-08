@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img" aria-label="Boardly — billboard marketplace and operations platform">
+  <defs>
+    <linearGradient id="bo-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f7f7f8"/>
+      <stop offset="100%" stop-color="#e8e9ec"/>
+    </linearGradient>
+    <pattern id="bo-grid" width="60" height="60" patternUnits="userSpaceOnUse">
+      <path d="M60 0H0V60" fill="none" stroke="#0b0b0b" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="750" fill="url(#bo-bg)"/>
+  <rect width="1200" height="750" fill="url(#bo-grid)"/>
+
+  <!-- Billboard motif -->
+  <g transform="translate(680 130)">
+    <rect x="0" y="0" width="420" height="248" rx="12" fill="#0b0b0b"/>
+    <g fill="#ffffff" fill-opacity="0.24">
+      <rect x="30" y="36" width="200" height="18" rx="9"/>
+      <rect x="30" y="72" width="300" height="18" rx="9"/>
+      <rect x="30" y="108" width="150" height="18" rx="9"/>
+    </g>
+    <rect x="30" y="164" width="132" height="46" rx="23" fill="#ffffff" fill-opacity="0.9"/>
+    <!-- posts -->
+    <rect x="96" y="248" width="16" height="150" fill="#0b0b0b" fill-opacity="0.75"/>
+    <rect x="308" y="248" width="16" height="150" fill="#0b0b0b" fill-opacity="0.75"/>
+    <rect x="40" y="392" width="340" height="12" rx="6" fill="#0b0b0b" fill-opacity="0.3"/>
+  </g>
+
+  <!-- Scheduling / playlist strip: non-overlapping slots -->
+  <g transform="translate(680 452)">
+    <rect x="0" y="0" width="420" height="14" rx="7" fill="#0b0b0b" fill-opacity="0.08"/>
+    <rect x="0" y="0" width="128" height="14" rx="7" fill="#0b0b0b" fill-opacity="0.68"/>
+    <rect x="148" y="0" width="90" height="14" rx="7" fill="#0b0b0b" fill-opacity="0.45"/>
+    <rect x="258" y="0" width="140" height="14" rx="7" fill="#0b0b0b" fill-opacity="0.28"/>
+  </g>
+
+  <text x="96" y="300" font-family="Poppins, DM Sans, system-ui, sans-serif" font-size="34" letter-spacing="6" fill="#6d6d6d">MARKETPLACE &amp; OPS</text>
+  <text x="92" y="416" font-family="Poppins, DM Sans, system-ui, sans-serif" font-size="132" font-weight="700" fill="#0b0b0b">Boardly</text>
+  <text x="96" y="474" font-family="Inter, system-ui, sans-serif" font-size="30" fill="#4a4a4a">Billboard booking &amp; scheduling</text>
+
+  <g font-family="JetBrains Mono, ui-monospace, monospace" font-size="24" fill="#6d6d6d">
+    <text x="96" y="566">Next.js 16 · React 19 · TS</text>
+    <text x="96" y="606">shadcn/ui · Auth.js · MongoDB</text>
+  </g>
+
+  <line x1="96" y1="646" x2="520" y2="646" stroke="#0b0b0b" stroke-opacity="0.16"/>
+</svg>
