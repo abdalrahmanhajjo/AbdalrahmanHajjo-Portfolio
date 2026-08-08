@@ -17,9 +17,46 @@ const isProd = (process.env.NODE_ENV || 'development') === 'production';
  * Convenience in development is not worth a silent authentication bypass in
  * production, so this refuses to boot instead.
  */
+/**
+ * A set value can still be a non-value.
+ *
+ * The check above only asked "is this set?", which the string
+ * `<openssl rand -base64 48>` answers yes to. Copying setup instructions into
+ * .env without editing them is the most likely way this file goes wrong, and
+ * the failure is completely silent: the server boots, tokens sign and verify
+ * against the placeholder, and everything works — while the secret protecting
+ * the owner session is a string printed in the project's own README.
+ *
+ * Angle brackets are the giveaway; no generated secret contains them. The rest
+ * catch the literals shipped in .env.example.
+ */
+const PLACEHOLDER = [
+  /[<>]/,
+  /^change[- _]?(me|this)/i,
+  /^your[- _]/i,
+  /example\.com$/i,
+  /^(dev-only-insecure-secret|changeme\d*|password|secret)$/i,
+];
+
+const looksUnset = (value) => PLACEHOLDER.some((re) => re.test(value));
+
 const requiredInProd = (key, devFallback) => {
   const value = process.env[key];
+
+  if (value && looksUnset(value)) {
+    const message =
+      `[env] ${key} is still a placeholder: ${value}\n` +
+      `      Replace it in server/.env (or your host's environment).` +
+      (key.includes('SECRET') ? ' Generate one with: openssl rand -base64 48' : '');
+    // In production a placeholder secret is an authentication bypass waiting to
+    // be found, so it is fatal there for the same reason a missing one is.
+    if (isProd) throw new Error(message);
+    console.warn(message);
+    return value;
+  }
+
   if (value) return value;
+
   if (isProd) {
     throw new Error(
       `[env] ${key} is required when NODE_ENV=production. ` +
