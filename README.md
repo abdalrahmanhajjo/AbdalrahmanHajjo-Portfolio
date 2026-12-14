@@ -1,23 +1,23 @@
-# Abdalrahman Ahmad Hajjo's Portfolio [Link](https://abdalrahmanhajjo.github.io/AbdalrahmanHajjo-Portfolio/)
+# Abdalrahman Ahmad Hajjo's Portfolio [Link](https://abdalrahmanhajjo.netlify.app/)
 
 > 🛠️ This portfolio is **full-stack and inline-editable** (WordPress-style on-page editing,
 > no admin dashboard). For running the backend, database, auth, and editing, see **[SETUP.md](./SETUP.md)**.
 
-📍 Tripoli, North Lebanon | 📧 [abedhajjo57@gmail.com](mailto:abedhajjo57@gmail.com) | 📞 [+961 76 536 462](tel:+96176536462)
-🔗 [GitHub](https://github.com/abdalrahmanhajjo) | 🔗 [LinkedIn](https://www.linkedin.com/in/abdalrahman-hajjo-176888309/) | 📄 [CV](./public/cv.pdf)
+📍 Tripoli, North Lebanon | 📧 [abdulrahman.a.hajjo@gmail.com](mailto:abdulrahman.a.hajjo@gmail.com) | 📞 [+961 76 536 462](tel:+96176536462)
+🔗 [GitHub](https://github.com/abdalrahmanhajjo) | 🔗 [LinkedIn](https://www.linkedin.com/in/abdalrahmanhajjo/) | 📄 [CV](./public/cv.pdf)
 
 ## 💡 Professional Summary
 
-Computer Science graduate of Beirut Arab University (CGPA 3.65/4.0) working across the full stack with a focus on
-front-end architecture, design systems and user interface engineering. Experienced in translating designs into
-responsive, accessible interfaces and in structuring component libraries, application state and data fetching so a
-codebase remains workable as it grows — while equally comfortable building the REST APIs, data models and third-party
-integrations behind them. Treats performance, accessibility and search visibility as delivery requirements rather than
-afterthoughts. Currently completing a full-stack development internship at Digital Hub UNRWA. Certified by Meta,
+AI Full-Stack Engineer specializing in production web applications and the AI features inside them, and equally
+comfortable owning the interface, the API and the data layer behind the screens. Three years building and shipping
+real products, from freelance client work to full-stack product development in an Agile team, including a live ledger
+platform with 1,500+ customer accounts. Treats accuracy, testing and human oversight of AI as delivery requirements
+rather than afterthoughts. Computer Science graduate of Beirut Arab University (CGPA 3.65/4.0), certified by Meta,
 Microsoft and WordPress.
 
 ## ⚙ Technical Skills
 
+- **AI & LLMs**: LLM APIs (Claude, Gemini, Ollama), vision pipelines, structured output, prompt engineering, human-in-the-loop review
 - **Front-End**: HTML5, CSS3, JavaScript, TypeScript, React.js, Next.js (App Router), Vue 3, Tailwind CSS, shadcn/ui, Vite, responsive & cross-browser layout
 - **UI & Design**: Design systems, component libraries, Figma-to-code, UI/UX principles, accessibility, motion & micro-interactions, web performance, technical SEO
 - **State & Forms**: Zustand, Pinia, TanStack Query, React Hook Form, Zod validation, URL-driven state, loading & error state design
@@ -27,25 +27,23 @@ Microsoft and WordPress.
 - **Auth & Security**: JWT, refresh-token rotation, httpOnly cookies, Auth.js, RBAC, rate limiting, CORS, Helmet
 - **Testing & CI/CD**: Vitest, Playwright (E2E), Jest, GitHub Actions, Docker, Vercel, Render
 - **Tools & Practices**: Git, GitHub, Stripe, ImageKit, WordPress, Agile & Scrum, Clean Code, SOLID, technical documentation
-- **AI**: AI fundamentals, prompt engineering, AI APIs & integration
 
 ## 💼 Professional Experience
 
-### Full-Stack Web Development Intern — Digital Hub UNRWA (May 2026 – Present)
+### Full-Stack Web Development Intern — The Digital Hub UNRWA (May 2026 – Nov 2026)
 
-- Build responsive, component-driven interfaces in React, Next.js and TypeScript, and integrate them with the Node.js/Express REST APIs behind them
-- Implement authentication and role-based authorization end to end, from protected routes through to the corresponding interface states
-- Model and query SQL and NoSQL data layers — MySQL, MongoDB and Mongoose — to support the features being built
-- Work to Clean Code and SOLID principles in an Agile/Scrum team, with Git/GitHub code review, automated testing, CI/CD and written documentation
-- Integrate third-party AI APIs into application features and apply prompt engineering to shape their output
+- Built component-driven interfaces in React, Next.js and TypeScript against Node.js/Express REST APIs
+- Implemented authentication and role-based authorization end to end, from protected routes to interface states
+- Modeled and queried MySQL and MongoDB data layers, and integrated third-party AI APIs into product features
+- Worked to Clean Code and SOLID in an Agile team, with code review, automated testing and CI/CD
 
-### Web Developer & Trainer — Nuwat Association (Aug 2025 – Oct 2025)
+### Web Developer & Trainer — NUWAT Association (Aug 2025 – Oct 2025)
 
 - Optimized and maintained the organization's WordPress sites, improving page load speed and user-experience scores by 60%
 - Trained non-technical staff to manage content, troubleshoot common issues and publish updates without developer support
 - Delivered technical fixes and process changes that streamlined the team's day-to-day operations
 
-### Freelance Web Developer — Self-Employed (2023 – Present)
+### Freelance Web Developer — Self-Employed (June 2023 – Present)
 
 - Translated Figma designs into pixel-accurate, responsive production builds across a range of client budgets and timelines
 - Delivered 10+ client websites end to end — scoping, design implementation, launch and handover — with consistently positive client feedback
@@ -66,6 +64,14 @@ Microsoft and WordPress.
 
 ## 🛠 Selected Projects
 
+### [Hajjo Home](https://hajjohome.vercel.app) | AI Ledger & Installment Platform
+
+- Built an AI pipeline that reads handwritten notebook photos into JSON using Gemini, Claude or Ollama
+- Checked every row with an automatic balance-chain validation and auto-repair, so only rows that fail go to human review
+- Built the React 19 + Supabase app for a live shop, with atomic money saves and WhatsApp reminders
+
+**Stack:** React 19, TypeScript, Vite, Tailwind 4, Supabase, PostgreSQL, Python, Gemini & Claude APIs, Vitest, Playwright
+
 ### [Sparkly](https://github.com/abdalrahmanhajjo/Sparkly) | Full-Stack Online Course Platform
 
 - Implemented the entire interface in Vue 3 and Tailwind from the product design — landing page, catalog, curriculum accordion, sticky purchase panel, student dashboard and a full admin panel with a curriculum editor
@@ -77,7 +83,7 @@ Microsoft and WordPress.
 
 **Stack:** Vue 3, TypeScript, Tailwind v4, Pinia, Vite, NestJS, MongoDB, Mongoose, Zod, Stripe, ImageKit, Vitest, Playwright, Docker
 
-### [Boardly](https://github.com/abdalrahmanhajjo/BillBoard-Hub) | Billboard Marketplace & Operations Platform
+### [Boardly](https://billboard-hub.vercel.app) ([source](https://github.com/abdalrahmanhajjo/BillBoard-Hub)) | Billboard Marketplace & Operations Platform
 
 - Built the public marketing site, inventory catalog and both role-specific dashboards in Next.js and React on a customized shadcn/ui component library, keeping a large screen count visually consistent
 - Implemented the reservation, scheduling and creative-upload flows with React Hook Form against shared Zod contracts, surfacing field-level validation directly in the interface
@@ -96,7 +102,7 @@ Microsoft and WordPress.
 
 **Stack:** React, Tailwind CSS, Node.js, Express.js, MongoDB, Mongoose, JWT with refresh-token rotation, Axios interceptors
 
-### [Tripoli Explorer](https://visit-tripoli.com) | Tourism Web & Mobile Platform
+### [Visit Tripoli](https://visit-tripoli.com) | Tourism Web & Mobile Platform
 
 - Designed and built the React web client with Vite and React Router, using a reusable CSS theme-variable system so it matched the companion Flutter app's visual language exactly
 - Delivered places, tours, events, categories, trips, authentication, profiles and detail pages from a single shared data model

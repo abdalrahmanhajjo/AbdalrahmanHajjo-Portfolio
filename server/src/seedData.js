@@ -10,30 +10,30 @@
 
 export const profileSeed = {
   "name": "Abdalrahman Hajjo",
-  "role": "Full-Stack Web Developer",
-  "tagline": "I build responsive interfaces, REST APIs, and the databases behind them — from first sketch through to deployment.",
+  "role": "AI Full-Stack Engineer",
+  "tagline": "I build production web applications and the AI features inside them — the interface, the API and the data layer behind the screens.",
   "location": "Tripoli, North Lebanon",
   "availability": "Open to full-time roles and freelance work",
   "remote": "Remote or hybrid",
-  "email": "abedhajjo57@gmail.com",
+  "email": "abdulrahman.a.hajjo@gmail.com",
   "phone": "+961 76 536 462",
   "resumeUrl": "/cv.pdf",
   "github": "https://github.com/abdalrahmanhajjo",
-  "linkedin": "https://www.linkedin.com/in/abdalrahman-hajjo-176888309/",
+  "linkedin": "https://www.linkedin.com/in/abdalrahmanhajjo/",
   "stack": [
     "React",
     "Next.js",
-    "Vue 3",
     "TypeScript",
-    "Tailwind CSS",
     "Node.js",
-    "NestJS",
-    "MongoDB"
+    "PostgreSQL",
+    "Supabase",
+    "MongoDB",
+    "LLM APIs"
   ]
 };
 
 export const heroSeed = {
-  "subtitle": "Computer Science graduate building web products end to end — the interface a person actually touches, and the API and data model behind it.",
+  "subtitle": "AI full-stack engineer building production web applications end to end — the interface, the AI features inside it, and the API and data layer behind it.",
   "image": "images/me-cutout.webp",
   "social": [
     {
@@ -43,12 +43,12 @@ export const heroSeed = {
     },
     {
       "label": "LinkedIn",
-      "href": "https://www.linkedin.com/in/abdalrahman-hajjo-176888309/",
+      "href": "https://www.linkedin.com/in/abdalrahmanhajjo/",
       "icon": "FaLinkedin"
     },
     {
       "label": "Email",
-      "href": "mailto:abedhajjo57@gmail.com",
+      "href": "mailto:abdulrahman.a.hajjo@gmail.com",
       "icon": "FaEnvelope"
     }
   ]
@@ -59,28 +59,27 @@ export const aboutSeed = {
   "cvLabel": "Download CV",
   "cvLink": "/cv.pdf",
   "paragraphs": [
-    "A full-stack developer based in Tripoli, Lebanon, working across the stack with a focus on front-end architecture, design systems and user interface engineering.",
-    "I graduated in Computer Science from Beirut Arab University with a CGPA of 3.65 / 4.0, and I’m currently completing a full-stack development internship at Digital Hub UNRWA. I’m certified by Meta, Microsoft and WordPress.",
-    "I translate designs into responsive, accessible interfaces and structure component libraries, application state and data fetching so a codebase stays workable as it grows — while equally comfortable building the REST APIs, data models and third-party integrations behind them.",
-    "Performance, accessibility and search visibility are delivery requirements in how I work, not afterthoughts bolted on at the end."
+    "An AI full-stack engineer based in Tripoli, Lebanon, specializing in production web applications and the AI features inside them — and equally comfortable owning the interface, the API and the data layer behind the screens.",
+    "Three years building and shipping real products, from freelance client work to full-stack product development in an Agile team — including a live ledger platform with 1,500+ customer accounts, where an AI pipeline reads handwritten notebooks into validated records.",
+    "I graduated in Computer Science from Beirut Arab University with a CGPA of 3.65 / 4.0, completed a full-stack development internship at The Digital Hub UNRWA, and I’m certified by Meta, Microsoft and WordPress. I speak Arabic natively and English at a professional level.",
+    "Accuracy, testing and human oversight of AI are delivery requirements in how I work — alongside performance, accessibility and search visibility — not afterthoughts bolted on at the end."
   ]
 };
 
 export const experienceSeed = [
   {
     "role": "Full-Stack Web Development Intern",
-    "org": "Digital Hub UNRWA",
+    "org": "The Digital Hub UNRWA",
     "type": "Internship",
     "location": "Lebanon",
     "start": "May 2026",
-    "end": "Present",
-    "summary": "Building component-driven interfaces and the REST APIs behind them inside an Agile/Scrum team, working to Clean Code and SOLID principles.",
+    "end": "Nov 2026",
+    "summary": "Built component-driven interfaces and the REST APIs behind them inside an Agile team, working to Clean Code and SOLID principles.",
     "highlights": [
-      "Build responsive, component-driven interfaces in React, Next.js and TypeScript, and integrate them with the Node.js/Express REST APIs behind them.",
-      "Implement authentication and role-based authorization end to end, from protected routes through to the corresponding interface states.",
-      "Model and query SQL and NoSQL data layers — MySQL, MongoDB and Mongoose — to support the features being built.",
-      "Work to Clean Code and SOLID principles in an Agile/Scrum team, with Git/GitHub code review, automated testing, CI/CD and written documentation.",
-      "Integrate third-party AI APIs into application features and apply prompt engineering to shape their output."
+      "Built component-driven interfaces in React, Next.js and TypeScript against Node.js/Express REST APIs.",
+      "Implemented authentication and role-based authorization end to end, from protected routes to interface states.",
+      "Modeled and queried MySQL and MongoDB data layers, and integrated third-party AI APIs into product features.",
+      "Worked to Clean Code and SOLID in an Agile team, with code review, automated testing and CI/CD."
     ],
     "tech": [
       "React",
@@ -90,14 +89,14 @@ export const experienceSeed = [
       "Express.js",
       "MySQL",
       "MongoDB",
-      "Mongoose",
+      "AI APIs",
       "Git",
       "CI/CD"
     ]
   },
   {
     "role": "Web Developer & Trainer",
-    "org": "Nuwat Association",
+    "org": "NUWAT Association",
     "type": "Part-time",
     "location": "Tripoli, Lebanon",
     "start": "Aug 2025",
@@ -120,7 +119,7 @@ export const experienceSeed = [
     "org": "Self-employed",
     "type": "Freelance",
     "location": "Remote",
-    "start": "2023",
+    "start": "June 2023",
     "end": "Present",
     "summary": "Client work end to end — scoping, design implementation, launch and handover.",
     "highlights": [
@@ -160,6 +159,48 @@ export const educationSeed = [
 
 export const skillsSeed = [
   {
+    "title": "AI & LLMs",
+    "categoryIcon": "FaRobot",
+    "description": "LLM features in production, with validation and human review",
+    "skills": [
+      {
+        "name": "Claude API",
+        "icon": "SiClaude",
+        "evidence": "Hajjo Home"
+      },
+      {
+        "name": "Gemini API",
+        "icon": "SiGooglegemini",
+        "evidence": "Hajjo Home"
+      },
+      {
+        "name": "Ollama (local models)",
+        "icon": "SiOllama",
+        "evidence": "Hajjo Home"
+      },
+      {
+        "name": "Vision pipelines",
+        "icon": "FaEye",
+        "evidence": "Hajjo Home"
+      },
+      {
+        "name": "Structured output",
+        "icon": "FaCheckCircle",
+        "evidence": "Hajjo Home"
+      },
+      {
+        "name": "Prompt engineering",
+        "icon": "FaMagic",
+        "evidence": "The Digital Hub UNRWA"
+      },
+      {
+        "name": "Human-in-the-loop review",
+        "icon": "FaUserCheck",
+        "evidence": "Hajjo Home"
+      }
+    ]
+  },
+  {
     "title": "Front-End",
     "categoryIcon": "FaReact",
     "description": "Component architecture, state, and responsive layout",
@@ -167,7 +208,7 @@ export const skillsSeed = [
       {
         "name": "React",
         "icon": "FaReact",
-        "evidence": "Boardly"
+        "evidence": "Hajjo Home"
       },
       {
         "name": "Next.js (App Router)",
@@ -203,6 +244,11 @@ export const skillsSeed = [
         "name": "Vite",
         "icon": "SiVite",
         "evidence": "Visit Tripoli"
+      },
+      {
+        "name": "HTML5 & CSS3",
+        "icon": "FaHtml5",
+        "evidence": "Every project"
       }
     ]
   },
@@ -239,7 +285,7 @@ export const skillsSeed = [
       {
         "name": "Web performance",
         "icon": "FaChartLine",
-        "evidence": "Nuwat Association"
+        "evidence": "NUWAT Association"
       },
       {
         "name": "Technical SEO",
@@ -323,7 +369,7 @@ export const skillsSeed = [
       {
         "name": "Python (FastAPI, Django, Flask)",
         "icon": "FaPython",
-        "evidence": "SportBootsPro"
+        "evidence": "Hajjo Home"
       },
       {
         "name": "PHP",
@@ -350,17 +396,17 @@ export const skillsSeed = [
       {
         "name": "PostgreSQL",
         "icon": "SiPostgresql",
-        "evidence": "Visit Tripoli"
+        "evidence": "Hajjo Home"
       },
       {
         "name": "Supabase",
         "icon": "SiSupabase",
-        "evidence": "Visit Tripoli"
+        "evidence": "Hajjo Home"
       },
       {
         "name": "MySQL",
         "icon": "SiMysql",
-        "evidence": "SportBootsPro"
+        "evidence": "The Digital Hub UNRWA"
       },
       {
         "name": "SQLite",
@@ -397,7 +443,7 @@ export const skillsSeed = [
       {
         "name": "Role-based access control",
         "icon": "FaUserTie",
-        "evidence": "StoreFlow"
+        "evidence": "The Digital Hub UNRWA"
       },
       {
         "name": "Rate limiting, CORS, Helmet",
@@ -409,7 +455,7 @@ export const skillsSeed = [
   {
     "title": "Integrations",
     "categoryIcon": "FaExchangeAlt",
-    "description": "Payments, media, and third-party APIs",
+    "description": "Payments, messaging, media, and third-party APIs",
     "skills": [
       {
         "name": "Stripe Checkout & webhooks",
@@ -422,14 +468,14 @@ export const skillsSeed = [
         "evidence": "Sparkly"
       },
       {
+        "name": "WhatsApp reminders",
+        "icon": "FaWhatsapp",
+        "evidence": "Hajjo Home"
+      },
+      {
         "name": "ImageKit CDN",
         "icon": "FaCloud",
         "evidence": "Boardly"
-      },
-      {
-        "name": "AI APIs & prompt engineering",
-        "icon": "FaMagic",
-        "evidence": "Digital Hub UNRWA"
       },
       {
         "name": "Supabase",
@@ -446,12 +492,12 @@ export const skillsSeed = [
       {
         "name": "Vitest",
         "icon": "SiVitest",
-        "evidence": "Sparkly"
+        "evidence": "Hajjo Home"
       },
       {
         "name": "Playwright (E2E)",
         "icon": "FaBug",
-        "evidence": "Sparkly"
+        "evidence": "Hajjo Home"
       },
       {
         "name": "Jest",
@@ -479,9 +525,31 @@ export const skillsSeed = [
         "evidence": "Boardly"
       },
       {
+        "name": "Render",
+        "icon": "SiRender",
+        "evidence": null
+      },
+      {
         "name": "WordPress",
         "icon": "FaWordpress",
-        "evidence": "Nuwat Association"
+        "evidence": "NUWAT Association"
+      }
+    ]
+  },
+  {
+    "title": "Practices",
+    "categoryIcon": "FaProjectDiagram",
+    "description": "How the work is organized and kept maintainable",
+    "skills": [
+      {
+        "name": "Agile & Scrum",
+        "icon": "FaUsers",
+        "evidence": "The Digital Hub UNRWA"
+      },
+      {
+        "name": "Clean Code & SOLID",
+        "icon": "FaCode",
+        "evidence": "The Digital Hub UNRWA"
       }
     ]
   }
@@ -593,8 +661,8 @@ export const contactSeed = {
     {
       "icon": "FaEnvelope",
       "label": "Email",
-      "value": "abedhajjo57@gmail.com",
-      "href": "mailto:abedhajjo57@gmail.com"
+      "value": "abdulrahman.a.hajjo@gmail.com",
+      "href": "mailto:abdulrahman.a.hajjo@gmail.com"
     },
     {
       "icon": "FaPhone",
@@ -619,8 +687,8 @@ export const contactSeed = {
     {
       "icon": "FaLinkedinIn",
       "label": "LinkedIn",
-      "value": "linkedin.com/in/abdalrahman-hajjo",
-      "href": "https://linkedin.com/in/abdalrahman-hajjo-176888309"
+      "value": "linkedin.com/in/abdalrahmanhajjo",
+      "href": "https://www.linkedin.com/in/abdalrahmanhajjo/"
     }
   ]
 };
@@ -680,12 +748,12 @@ export const footerSeed = {
     },
     {
       "icon": "FaLinkedinIn",
-      "href": "https://linkedin.com/in/abdalrahman-hajjo-176888309",
+      "href": "https://www.linkedin.com/in/abdalrahmanhajjo/",
       "label": "LinkedIn"
     },
     {
       "icon": "FaEnvelope",
-      "href": "mailto:abedhajjo57@gmail.com",
+      "href": "mailto:abdulrahman.a.hajjo@gmail.com",
       "label": "Email"
     }
   ]
@@ -693,6 +761,61 @@ export const footerSeed = {
 
 // Seeded projects. The `_id` field is dropped here — Mongo assigns its own.
 export const projectsSeed = [
+  {
+    "image": "images/hajjo-home.svg",
+    "title": "Hajjo Home",
+    "category": "AI & Fintech",
+    "subtitle": "AI ledger and installment platform",
+    "description": "A ledger and installment platform running a live shop with 1,500+ customer accounts, with an AI pipeline that turns photos of handwritten notebooks into validated records.",
+    "date": "2026",
+    "tech": [
+      "React 19",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS 4",
+      "Supabase",
+      "PostgreSQL",
+      "Python",
+      "Gemini API",
+      "Claude API",
+      "Vitest",
+      "Playwright"
+    ],
+    "liveLink": "https://hajjohome.vercel.app",
+    "codeLink": null,
+    "featured": true,
+    "status": "Live",
+    "stack": {
+      "frontend": [
+        "React 19",
+        "TypeScript",
+        "Vite",
+        "Tailwind CSS 4"
+      ],
+      "backend": [
+        "Supabase",
+        "Python",
+        "Gemini, Claude & Ollama APIs"
+      ],
+      "database": [
+        "PostgreSQL",
+        "Supabase"
+      ],
+      "auth": [],
+      "deployment": [
+        "Vercel"
+      ]
+    },
+    "role": "",
+    "problem": "A shop’s customer balances and installments lived in handwritten notebooks — slow to search, easy to get wrong, and impossible to send reminders from.",
+    "challenge": "Trusting AI-read figures with real money — solved with an automatic balance-chain validation and auto-repair, so only the rows that fail go to human review.",
+    "features": [
+      "AI pipeline that reads handwritten notebook photos into JSON using Gemini, Claude or Ollama.",
+      "Every row checked by an automatic balance-chain validation with auto-repair, so only rows that fail go to human review.",
+      "React 19 + Supabase app for a live shop, with atomic money saves and WhatsApp reminders."
+    ],
+    "order": 0
+  },
   {
     "image": "images/tripoli-explorer.jpg",
     "title": "Visit Tripoli",
@@ -746,7 +869,69 @@ export const projectsSeed = [
       "Places, tours, events, categories, trips, authentication, profiles and detail pages delivered from a single shared data model.",
       "Node.js/Express API on PostgreSQL/Supabase, prepared for production with environment validation, Helmet, CORS, rate limiting, health probes and connection pooling."
     ],
-    "order": 3
+    "order": 1
+  },
+  {
+    "image": "images/boardly.svg",
+    "title": "Boardly",
+    "category": "Marketplace & Operations",
+    "subtitle": "Billboard marketplace and operations platform",
+    "description": "A billboard marketplace with a public marketing site, inventory catalog and two role-specific dashboards, backed by layered App Router services handling reservation pricing, conflict detection and playlist scheduling for digital screens.",
+    "date": "2026",
+    "tech": [
+      "Next.js 16",
+      "React 19",
+      "TypeScript",
+      "Tailwind CSS 4",
+      "shadcn/ui",
+      "Auth.js 5",
+      "MongoDB",
+      "Zod",
+      "React Hook Form",
+      "Vercel"
+    ],
+    "liveLink": "https://billboard-hub.vercel.app",
+    "codeLink": "https://github.com/abdalrahmanhajjo/BillBoard-Hub",
+    "featured": true,
+    "status": "Live",
+    "stack": {
+      "frontend": [
+        "Next.js 16",
+        "React 19",
+        "TypeScript",
+        "Tailwind CSS 4",
+        "shadcn/ui"
+      ],
+      "backend": [
+        "Next.js App Router route handlers",
+        "Domain services",
+        "Repositories"
+      ],
+      "database": [
+        "MongoDB",
+        "Mongoose"
+      ],
+      "auth": [
+        "Auth.js 5",
+        "Role-based sessions"
+      ],
+      "deployment": [
+        "Vercel",
+        "CI with lint, type-check and tests"
+      ]
+    },
+    "role": "Full-stack — public site, both dashboards, the customized shadcn/ui component library, and the layered server side.",
+    "problem": "Billboard owners and advertisers were coordinating reservations by hand, with no shared view of what was booked, what was playing, or what a slot should cost.",
+    "challenge": "The booking domain logic: reservation pricing, conflict detection against existing bookings, and non-overlapping playlist scheduling for digital screens.",
+    "features": [
+      "Public marketing site, inventory catalog and both role-specific dashboards on a customized shadcn/ui component library, keeping a large screen count visually consistent.",
+      "Reservation, scheduling and creative-upload flows built with React Hook Form against shared Zod contracts, surfacing field-level validation directly in the interface.",
+      "Server side built in layers — thin App Router route handlers over domain services and repositories on MongoDB and Mongoose — with shared Zod contracts validating across the boundary.",
+      "Moderation and cancellation flows alongside pricing and conflict detection.",
+      "Public now-playing and impression-ingestion endpoints feeding an admin analytics and playback-preview view.",
+      "Documented SEO work across the public pages, shipped to Vercel with linting, type-checking and tests in CI."
+    ],
+    "order": 2
   },
   {
     "image": "images/sparkly.svg",
@@ -807,69 +992,7 @@ export const projectsSeed = [
       "ImageKit signed direct-to-CDN uploads with responsive delivery, and a shared Zod schema package validating both API and client forms.",
       "447 unit tests and 110 end-to-end tests running in CI."
     ],
-    "order": 0
-  },
-  {
-    "image": "images/boardly.svg",
-    "title": "Boardly",
-    "category": "Marketplace & Operations",
-    "subtitle": "Billboard marketplace and operations platform",
-    "description": "A billboard marketplace with a public marketing site, inventory catalog and two role-specific dashboards, backed by layered App Router services handling reservation pricing, conflict detection and playlist scheduling for digital screens.",
-    "date": "2026",
-    "tech": [
-      "Next.js 16",
-      "React 19",
-      "TypeScript",
-      "Tailwind CSS 4",
-      "shadcn/ui",
-      "Auth.js 5",
-      "MongoDB",
-      "Zod",
-      "React Hook Form",
-      "Vercel"
-    ],
-    "liveLink": null,
-    "codeLink": "https://github.com/abdalrahmanhajjo/BillBoard-Hub",
-    "featured": true,
-    "status": "Source available",
-    "stack": {
-      "frontend": [
-        "Next.js 16",
-        "React 19",
-        "TypeScript",
-        "Tailwind CSS 4",
-        "shadcn/ui"
-      ],
-      "backend": [
-        "Next.js App Router route handlers",
-        "Domain services",
-        "Repositories"
-      ],
-      "database": [
-        "MongoDB",
-        "Mongoose"
-      ],
-      "auth": [
-        "Auth.js 5",
-        "Role-based sessions"
-      ],
-      "deployment": [
-        "Vercel",
-        "CI with lint, type-check and tests"
-      ]
-    },
-    "role": "Full-stack — public site, both dashboards, the customized shadcn/ui component library, and the layered server side.",
-    "problem": "Billboard owners and advertisers were coordinating reservations by hand, with no shared view of what was booked, what was playing, or what a slot should cost.",
-    "challenge": "The booking domain logic: reservation pricing, conflict detection against existing bookings, and non-overlapping playlist scheduling for digital screens.",
-    "features": [
-      "Public marketing site, inventory catalog and both role-specific dashboards on a customized shadcn/ui component library, keeping a large screen count visually consistent.",
-      "Reservation, scheduling and creative-upload flows built with React Hook Form against shared Zod contracts, surfacing field-level validation directly in the interface.",
-      "Server side built in layers — thin App Router route handlers over domain services and repositories on MongoDB and Mongoose — with shared Zod contracts validating across the boundary.",
-      "Moderation and cancellation flows alongside pricing and conflict detection.",
-      "Public now-playing and impression-ingestion endpoints feeding an admin analytics and playback-preview view.",
-      "Documented SEO work across the public pages, shipped to Vercel with linting, type-checking and tests in CI."
-    ],
-    "order": 1
+    "order": 3
   },
   {
     "image": "images/storeflow.svg",
@@ -921,7 +1044,7 @@ export const projectsSeed = [
       "POS and store-management interfaces covering checkout, loyalty points and subscription-tier feature gating.",
       "Backend enforcing per-store data isolation and four-role access control."
     ],
-    "order": 2
+    "order": 4
   },
   {
     "image": "images/ghafour-logo.jpg",
@@ -961,7 +1084,7 @@ export const projectsSeed = [
     "problem": "",
     "challenge": "",
     "features": [],
-    "order": 4
+    "order": 5
   },
   {
     "image": "images/2.jpg",
@@ -999,7 +1122,7 @@ export const projectsSeed = [
     "problem": "",
     "challenge": "",
     "features": [],
-    "order": 5
+    "order": 6
   },
   {
     "image": "images/3.jpg",
@@ -1037,7 +1160,7 @@ export const projectsSeed = [
     "problem": "",
     "challenge": "",
     "features": [],
-    "order": 6
+    "order": 7
   },
   {
     "image": "images/41.png",
@@ -1073,6 +1196,6 @@ export const projectsSeed = [
     "problem": "",
     "challenge": "",
     "features": [],
-    "order": 7
+    "order": 8
   }
 ];

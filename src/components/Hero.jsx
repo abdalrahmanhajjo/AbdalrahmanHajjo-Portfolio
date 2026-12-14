@@ -25,7 +25,7 @@ const Hero = () => {
   const [firstName, ...restName] = name.split(' ');
   const lastName = restName.join(' ');
 
-  const role = profile.role ?? 'Full-Stack Web Developer';
+  const role = profile.role ?? 'AI Full-Stack Engineer';
   const tagline = profile.tagline ?? hero.subtitle ?? '';
   const image = hero.image ?? 'images/me-cutout.webp';
 

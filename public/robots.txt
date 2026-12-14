@@ -2,4 +2,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://abdalrahmanhajjo.github.io/AbdalrahmanHajjo-Portfolio/sitemap.xml
+Sitemap: https://abdalrahmanhajjo.netlify.app/sitemap.xml

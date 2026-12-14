@@ -20,12 +20,14 @@ import {
   FaLinkedinIn, FaLock, FaMagic, FaMapMarkerAlt, FaNodeJs,
   FaPalette, FaPaperPlane, FaPenNib, FaPhone, FaPhp, FaPython, FaReact,
   FaRocket, FaServer, FaShieldAlt, FaTools, FaUserTie, FaWordpress,
+  FaCode, FaEye, FaHtml5, FaProjectDiagram, FaRobot, FaUserCheck, FaUsers, FaWhatsapp,
 } from 'react-icons/fa';
 import {
   SiAuth0, SiDocker, SiExpress, SiFramer, SiGithubactions, SiJavascript,
   SiJest, SiJsonwebtokens, SiMongodb, SiMysql, SiNestjs, SiNextdotjs,
   SiPostgresql, SiRedux, SiShadcnui, SiSqlite, SiStripe, SiSupabase,
   SiTailwindcss, SiTypescript, SiVercel, SiVite, SiVitest, SiVuedotjs, SiZod,
+  SiClaude, SiGooglegemini, SiOllama, SiRender,
 } from 'react-icons/si';
 import {
   FiAward, FiClock, FiLayers, FiUsers, FiZap,
@@ -39,12 +41,15 @@ const publicIcons = {
   FaPaperPlane, FaPenNib, FaPhone, FaPhp, FaPython,
   FaReact, FaRocket, FaServer, FaShieldAlt, FaTools,
   FaUserTie, FaWordpress,
+  FaCode, FaEye, FaHtml5, FaProjectDiagram, FaRobot,
+  FaUserCheck, FaUsers, FaWhatsapp,
   FiAward, FiClock, FiLayers, FiUsers, FiZap,
   SiAuth0, SiDocker, SiExpress, SiFramer, SiGithubactions,
   SiJavascript, SiJest, SiJsonwebtokens, SiMongodb, SiMysql,
   SiNestjs, SiNextdotjs, SiPostgresql, SiRedux, SiShadcnui,
   SiSqlite, SiStripe, SiSupabase, SiTailwindcss, SiTypescript,
   SiVercel, SiVite, SiVitest, SiVuedotjs, SiZod,
+  SiClaude, SiGooglegemini, SiOllama, SiRender,
 };
 
 /**
