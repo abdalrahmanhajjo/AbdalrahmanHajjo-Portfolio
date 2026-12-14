@@ -5,7 +5,6 @@
 // Programmatic usage (e.g. tests):     import { seedAll } from './seed.js'
 //
 import { env } from './config/env.js';
-import { connectAnywhere } from './config/connectAnywhere.js';
 import User from './models/User.js';
 import Portfolio from './models/Portfolio.js';
 import {
@@ -111,6 +110,10 @@ export async function seedAll(opts) {
 const isCli = process.argv[1] && process.argv[1].endsWith('seed.js');
 if (isCli) {
   (async () => {
+    // Imported here, not at the top: connectAnywhere pulls in
+    // mongodb-memory-server, a devDependency that is not installed in
+    // production, and the server imports this module at boot (bootstrap.js).
+    const { connectAnywhere } = await import('./config/connectAnywhere.js');
     const teardown = await connectAnywhere();
     try {
       await seedAll();

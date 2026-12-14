@@ -33,6 +33,11 @@ const AUTOSAVE_MS = 700;
 // still sitting there when you have moved on.
 const UNDO_MS = 12000;
 
+// How long the first load waits for the API before showing the bundled copy.
+// Long enough for a warm API to win the race, short enough that a sleeping
+// one does not leave a visitor looking at a spinner.
+const BUNDLED_AFTER_MS = 2500;
+
 /** First segment of a dotted path — always the top-level section name. */
 const sectionOf = (path) => String(path).split('.')[0];
 
@@ -86,22 +91,44 @@ export function PortfolioProvider({ children }) {
   // ── Load ──────────────────────────────────────────────────────────────────
   useEffect(() => {
     let alive = true;
+    let settled = false;
+
+    // A free-tier API sleeps when idle and takes up to a minute to wake. A
+    // visitor should not stare at a spinner for that long, so after a short
+    // wait the bundled content is shown — it is the same copy the database was
+    // seeded from — and the live data replaces it when the API answers.
+    const showBundled = setTimeout(() => {
+      if (!alive || settled) return;
+      setPortfolio((current) => current ?? fallbackPortfolio);
+      setLoading(false);
+    }, BUNDLED_AFTER_MS);
+
     api
       .getPortfolio()
       .then((data) => {
         if (!alive) return;
+        settled = true;
+        // Edits made while the bundled copy was showing would be lost by the
+        // swap; there are none, because edit mode needs a login, and a login
+        // needs the API that has only just answered.
         setPortfolio(data);
+        latest.current = data;
         setOffline(false);
       })
       .catch(() => {
         if (!alive) return;
+        settled = true;
         // Backend unreachable → render the bundled defaults so the site works.
-        setPortfolio(fallbackPortfolio);
+        setPortfolio((current) => current ?? fallbackPortfolio);
         setOffline(true);
       })
-      .finally(() => alive && setLoading(false));
+      .finally(() => {
+        clearTimeout(showBundled);
+        if (alive) setLoading(false);
+      });
     return () => {
       alive = false;
+      clearTimeout(showBundled);
     };
   }, []);
 
