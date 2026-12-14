@@ -21,10 +21,12 @@
   # failure with no local reproduction.
   NODE_VERSION = "22"
 
-# VITE_API_URL is intentionally NOT set here. It differs per context (the
-# production API, a staging API, localhost) and putting it in the repo would
-# bake one environment's URL into every build. Set it in
-# Site settings → Environment variables.
+# VITE_API_URL differs per context, so it is set for production only. Deploy
+# previews and branch deploys keep whatever the Netlify dashboard says (or fall
+# back to localhost), so they never write to the live database. It is a public
+# URL, not a secret: it ends up in the built JavaScript either way.
+[context.production.environment]
+  VITE_API_URL = "https://abdalrahmanhajjo-portfolio.onrender.com"
 
 # Long-cache the fingerprinted assets. Vite hashes these filenames, so a new
 # build produces new names and an immutable cache can never serve a stale one.
