@@ -389,3 +389,106 @@ html.lenis body {
     clip-path: none;
   }
 }
+
+/* ── Portrait — printed in ink, then developed ───────────────────────────────
+   See components/PortraitScan.jsx. Everything here waits for `.is-inked`,
+   which is only added once the halftone has actually been drawn; before that,
+   or if it never is, the photo shows exactly as it always did. */
+
+@property --lens {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
+.portrait {
+  --load: 0;
+  /* Developed on load, and undeveloped again as the next sheet covers the
+     hero (--cover is set on the chapter by the deck). */
+  --reveal: calc(var(--load) * (1 - var(--cover, 0)));
+  --mx: 50%;
+  --my: 40%;
+  position: relative;
+  transition: --lens 0.45s var(--ease);
+}
+
+.portrait-ink {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  -webkit-mask-image: linear-gradient(180deg, #000 90%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 90%, transparent 100%);
+}
+
+.portrait.is-inked .portrait-ink {
+  opacity: 1;
+  /* Two windows onto the ink, added together: everything below the scan
+     line, and the lens around the pointer. */
+  -webkit-mask-image:
+    linear-gradient(180deg, transparent calc(var(--reveal) * 100%), #000 calc(var(--reveal) * 100%)),
+    radial-gradient(circle var(--lens) at var(--mx) var(--my), #000 96%, transparent 100%);
+  -webkit-mask-composite: source-over;
+  mask-image:
+    linear-gradient(180deg, transparent calc(var(--reveal) * 100%), #000 calc(var(--reveal) * 100%)),
+    radial-gradient(circle var(--lens) at var(--mx) var(--my), #000 96%, transparent 100%);
+  mask-composite: add;
+}
+
+.portrait.is-inked .portrait-photo {
+  position: relative;
+  clip-path: inset(0 0 calc((1 - var(--reveal)) * 100%) 0);
+}
+
+/* The lens: a hole in the photo that follows the pointer and shows the ink. */
+.portrait.is-lensing {
+  --lens: clamp(56px, 7vw, 92px);
+}
+
+.portrait.is-inked .portrait-photo {
+  -webkit-mask-image:
+    linear-gradient(180deg, #000 90%, transparent 100%),
+    radial-gradient(circle var(--lens) at var(--mx) var(--my), transparent 96%, #000 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(180deg, #000 90%, transparent 100%),
+    radial-gradient(circle var(--lens) at var(--mx) var(--my), transparent 96%, #000 100%);
+  mask-composite: intersect;
+}
+
+.portrait-scan {
+  display: none;
+}
+
+.portrait.is-inked .portrait-scan {
+  display: block;
+  position: absolute;
+  left: -6%;
+  right: -6%;
+  top: calc(var(--reveal) * 100%);
+  height: 2px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(11, 11, 11, 0.85) 15%,
+    rgba(11, 11, 11, 0.85) 85%,
+    transparent
+  );
+  box-shadow: 0 0 18px 2px rgba(11, 11, 11, 0.18);
+  /* Only while the line is somewhere inside the picture. */
+  opacity: min(1, calc(min(var(--reveal), calc(1 - var(--reveal))) * 25));
+}
+
+@media print, (forced-colors: active) {
+  .portrait-ink,
+  .portrait-scan {
+    display: none !important;
+  }
+
+  .portrait .portrait-photo {
+    clip-path: none !important;
+  }
+}

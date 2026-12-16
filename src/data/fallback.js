@@ -412,7 +412,7 @@ const fallbackPortfolio = {
   projects: [
     {
       _id: 'seed-hajjo-home',
-      image: 'images/hajjo-home.svg',
+      image: 'images/hajjo-home.webp',
       title: 'Hajjo Home',
       category: 'AI & Fintech',
       subtitle: 'AI ledger and installment platform',
@@ -445,7 +445,7 @@ const fallbackPortfolio = {
     },
     {
       _id: 'seed-1',
-      image: 'images/tripoli-explorer.jpg',
+      image: 'images/visit-tripoli.webp',
       title: 'Visit Tripoli',
       category: 'Web & Mobile',
       subtitle: 'Tourism web and mobile platform for Tripoli, Lebanon',
@@ -479,7 +479,7 @@ const fallbackPortfolio = {
     },
     {
       _id: 'seed-boardly',
-      image: 'images/boardly.svg',
+      image: 'images/boardly.webp',
       title: 'Boardly',
       category: 'Marketplace & Operations',
       subtitle: 'Billboard marketplace and operations platform',
@@ -516,7 +516,7 @@ const fallbackPortfolio = {
     },
     {
       _id: 'seed-sparkly',
-      image: 'images/sparkly.svg',
+      image: 'images/sparkly.webp',
       title: 'Sparkly',
       category: 'Full-Stack Platform',
       subtitle: 'Full-stack online course platform',
@@ -553,7 +553,7 @@ const fallbackPortfolio = {
     },
     {
       _id: 'seed-storeflow',
-      image: 'images/storeflow.svg',
+      image: 'images/storeflow.webp',
       title: 'StoreFlow',
       category: 'SaaS Platform',
       subtitle: 'Multi-tenant SaaS point-of-sale platform',
@@ -588,7 +588,7 @@ const fallbackPortfolio = {
     },
     {
       _id: 'seed-5',
-      image: 'images/ghafour-logo.jpg',
+      image: 'images/ghafour.webp',
       title: 'Ghafour Ice Cream',
       category: 'E-Commerce',
       subtitle: 'Full-stack ice cream shop web app',
@@ -615,7 +615,7 @@ const fallbackPortfolio = {
     },
     {
       _id: 'seed-2',
-      image: 'images/2.jpg',
+      image: 'images/sportbootspro.webp',
       title: 'SportBootsPro',
       category: 'E-Commerce',
       subtitle: "Lebanon's premier sportswear marketplace",

@@ -6,6 +6,7 @@ import { useEditMode } from '../context/EditModeContext';
 import EditableText from './edit/EditableText';
 import EditableImage from './edit/EditableImage';
 import { EditableChips } from './edit/ListControls';
+import PortraitScan from './PortraitScan';
 
 const rise = (delay = 0) => ({
   initial: { opacity: 0, y: 34 },
@@ -13,7 +14,7 @@ const rise = (delay = 0) => ({
   transition: { duration: 0.85, delay, ease: [0.16, 1, 0.3, 1] },
 });
 
-const Hero = () => {
+const Hero = ({ motion = false }) => {
   const { portfolio, updateField } = usePortfolio();
   const { editMode } = useEditMode();
   const hero = portfolio?.hero ?? {};
@@ -160,13 +161,19 @@ const Hero = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1.05, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
         >
-          <EditableImage
-            src={image}
-            alt={`Portrait of ${name}`}
-            onChange={(v) => updateField('hero.image', v)}
-            fetchPriority="high"
-            decoding="async"
-          />
+          {/* Visitors get the ink-to-photo portrait; the owner gets the plain
+              image with its upload button, and reduced motion gets the photo. */}
+          {motion && !editMode ? (
+            <PortraitScan src={image} alt={`Portrait of ${name}`} />
+          ) : (
+            <EditableImage
+              src={image}
+              alt={`Portrait of ${name}`}
+              onChange={(v) => updateField('hero.image', v)}
+              fetchPriority="high"
+              decoding="async"
+            />
+          )}
         </m.figure>
 
         <m.div className="hero-col-right" {...rise(0.24)}>
