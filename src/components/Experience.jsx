@@ -82,7 +82,7 @@ const Experience = () => {
            the page moves past it; this list can also appear because someone
            clicked the heading, and a click should not be answered with a
            fade-from-nothing on a re-observed node. */
-        <ol className="timeline" id={panelId}>
+        <ol className="timeline timeline-ink" id={panelId} data-progress>
           {roles.map((item, i) => {
             const current = /^(present|current|now)$/i.test((item.end ?? '').trim());
             const hasDetail = Boolean(

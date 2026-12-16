@@ -140,6 +140,13 @@ const ProjectRow = ({ project, index, open, onToggle, collapsible, uid }) => {
                 describing the cover again would announce the same title twice
                 (WCAG H67). */}
             <CoverImage src={project.image} eager={index < 2} />
+            {/* Rubber-stamped on the cover as the row opens. The status is
+                already in the row's meta line, so this copy is decorative. */}
+            {project.status && (
+              <span className="stamp" aria-hidden="true">
+                {project.status}
+              </span>
+            )}
           </div>
 
           <div

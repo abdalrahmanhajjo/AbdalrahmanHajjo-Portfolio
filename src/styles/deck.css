@@ -57,6 +57,12 @@
   top: var(--stick, 0px);
 }
 
+/* Room at the foot of every sheet for the next sheet's divider tab, so the tab
+   lands on blank paper rather than on the last line of content. */
+.deck-on .app-main > .chapter:not(:last-child) .chapter-body {
+  padding-bottom: 44px;
+}
+
 .deck-on .chapter:not([data-chapter='home']) .chapter-body {
   border-radius: var(--r-sheet) var(--r-sheet) 0 0;
   overflow: clip;
@@ -490,5 +496,629 @@ html.lenis body {
 
   .portrait .portrait-photo {
     clip-path: none !important;
+  }
+}
+
+/* ── Stats — tally marks and receipts ────────────────────────────────────────
+   components/Tally.jsx, components/Receipt.jsx. Every number in the band is
+   counted from the page; the tally draws the counting, and the receipt shows
+   the work. */
+
+.stat {
+  position: relative;
+}
+
+.tally {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto clamp(0.7rem, 1.4vw, 1.1rem);
+  overflow: visible;
+}
+
+.tally path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.1;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.tally.is-drawn path {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.2s cubic-bezier(0.5, 0, 0.3, 1) var(--d, 0s);
+}
+
+.tally.is-static path {
+  stroke-dashoffset: 0;
+  transition: none;
+}
+
+/* The cell is a button. Invisible until hovered or focused. */
+.stat-hit {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.stat-hit:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: -6px;
+}
+
+.stat-hint {
+  position: absolute;
+  right: 0.8rem;
+  bottom: 0.7rem;
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity var(--t-fast), transform var(--t-fast);
+}
+
+.stat:hover .stat-hint,
+.stat-hit:focus-visible .stat-hint,
+.stat.is-open .stat-hint {
+  opacity: 1;
+  transform: none;
+}
+
+.stat {
+  transition: background-color var(--t-fast);
+}
+
+.stat:hover,
+.stat.is-open {
+  background: var(--paper-2);
+}
+
+/* Touch screens have no hover, so the hint is always shown there. */
+@media (hover: none) {
+  .stat-hint {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ── The receipt ── */
+
+.receipt-slot {
+  display: grid;
+  justify-items: center;
+  filter: drop-shadow(0 18px 28px rgba(11, 11, 11, 0.16));
+}
+
+.receipt-slot.is-open {
+  margin-top: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.receipt {
+  --zz: 9px;
+  width: min(100%, 27rem);
+  padding: 1.5rem 1.5rem calc(1.6rem + var(--zz));
+  background: #fff;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: var(--ink);
+  /* Torn bottom edge, like a slip off a till roll. */
+  -webkit-mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - var(--zz)) no-repeat,
+    conic-gradient(from 135deg at top, #000 90deg, #0000 0) bottom / calc(2 * var(--zz)) var(--zz) repeat-x;
+  mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - var(--zz)) no-repeat,
+    conic-gradient(from 135deg at top, #000 90deg, #0000 0) bottom / calc(2 * var(--zz)) var(--zz) repeat-x;
+}
+
+/* Printed line by line, the way a till prints. */
+.receipt.is-printing {
+  animation: receipt-print 0.9s steps(16, end) both;
+}
+
+@keyframes receipt-print {
+  from { clip-path: inset(0 0 100% 0); }
+  to   { clip-path: inset(0 0 0 0); }
+}
+
+.receipt-head {
+  display: flex;
+  justify-content: space-between;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: var(--fs-micro);
+  color: var(--ink-mute);
+}
+
+.receipt-title {
+  margin: 0.35rem 0 0.9rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px dashed var(--line-strong);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.receipt-lines {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.receipt-lines li,
+.receipt-total {
+  display: grid;
+  grid-template-columns: auto auto 1fr auto;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.receipt-lines li {
+  padding: 0.12rem 0;
+}
+
+.receipt-total {
+  grid-template-columns: auto 1fr auto;
+  margin-top: 0.9rem;
+  padding-top: 0.9rem;
+  border-top: 1px dashed var(--line-strong);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.receipt-total strong {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  text-transform: none;
+}
+
+.receipt-n,
+.receipt-meta {
+  color: var(--ink-mute);
+}
+
+.receipt-label {
+  min-width: 0;
+}
+
+.receipt-dots {
+  min-width: 1rem;
+  border-bottom: 1px dotted var(--line-strong);
+  transform: translateY(-0.3em);
+}
+
+.receipt-note {
+  margin: 1rem 0 0;
+  font-size: var(--fs-micro);
+  color: var(--ink-mute);
+}
+
+.receipt-close {
+  margin-top: 1.1rem;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-pill, 999px);
+  background: transparent;
+  font: inherit;
+  font-size: var(--fs-micro);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.receipt-close:hover {
+  background: var(--paper-2);
+}
+
+.receipt-close:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .receipt.is-printing {
+    animation: none;
+  }
+}
+
+@media print {
+  .stat-hit,
+  .receipt-slot {
+    display: none;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   One move per section
+   Each borrows from the same ledger: ink, stamps, tickets, a ruler.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Work — a rubber stamp on the cover ──────────────────────────────────── */
+
+.work-row-media {
+  position: relative;
+}
+
+.stamp {
+  position: absolute;
+  right: 6%;
+  bottom: 9%;
+  padding: 0.35em 0.75em;
+  border: 2.5px solid currentColor;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: clamp(0.7rem, 1.1vw, 0.85rem);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #0b0b0b;
+  background: rgba(255, 255, 255, 0.86);
+  transform: rotate(-8deg);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.86);
+  /* Uneven ink, the way a real stamp never lands evenly. */
+  -webkit-mask-image: radial-gradient(circle at 30% 40%, #000 55%, rgba(0, 0, 0, 0.82) 100%);
+  mask-image: radial-gradient(circle at 30% 40%, #000 55%, rgba(0, 0, 0, 0.82) 100%);
+  pointer-events: none;
+}
+
+.deck-on .stamp {
+  animation: stamp-in 0.42s cubic-bezier(0.2, 1.6, 0.4, 1) 0.35s both;
+}
+
+@keyframes stamp-in {
+  0%   { opacity: 0; transform: rotate(-14deg) scale(1.8); }
+  60%  { opacity: 1; }
+  100% { opacity: 1; transform: rotate(-8deg) scale(1); }
+}
+
+/* ── Skills — every group counts its own tally ──────────────────────────── */
+
+.skill-group-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.skill-group-count .tally {
+  display: inline-block;
+  width: auto;
+  height: 15px;
+  margin: 0;
+}
+
+.skill-group-count .tally path {
+  stroke: var(--ink-mute);
+  stroke-width: 2.6;
+}
+
+/* ── Experience — the timeline inks itself in as you read down it ────────── */
+
+.timeline-ink {
+  --p: 1;
+  position: relative;
+  padding-left: clamp(1.4rem, 3vw, 2.4rem);
+}
+
+.timeline-ink::before,
+.timeline-ink::after {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--line);
+}
+
+.timeline-ink::after {
+  width: 2px;
+  left: 4.5px;
+  background: var(--ink);
+  transform: scaleY(var(--p));
+  transform-origin: top;
+}
+
+.timeline-ink > .timeline-item {
+  position: relative;
+}
+
+/* A dot per role where the line passes it. */
+.timeline-ink > .timeline-item::before {
+  content: '';
+  position: absolute;
+  left: calc(-1 * clamp(1.4rem, 3vw, 2.4rem) + 1px);
+  top: calc(clamp(1.75rem, 3.2vw, 2.75rem) + 0.45em);
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--paper);
+}
+
+.timeline-ink > .timeline-item.is-current::before {
+  background: var(--ink);
+  box-shadow: 0 0 0 5px rgba(11, 11, 11, 0.08);
+}
+
+/* ── Education — a transcript: grade ruler and seal ─────────────────────── */
+
+.transcript {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  width: 100%;
+  margin-block: 0.5rem 0.25rem;
+}
+
+.grade {
+  flex: 1 1 18rem;
+  max-width: 30rem;
+}
+
+.grade-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 0.9rem;
+}
+
+.grade-label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.1em;
+  color: var(--ink-mute);
+}
+
+.grade-value {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.grade-of {
+  font-size: 0.42em;
+  letter-spacing: 0;
+  color: var(--ink-mute);
+}
+
+.grade-ruler {
+  position: relative;
+  height: 14px;
+  margin-bottom: 1.6rem;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.grade-ink {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 8px;
+  width: 100%;
+  background: var(--ink);
+  border-radius: 1px;
+  transform: scaleX(calc(var(--fill) * 1));
+  transform-origin: left;
+}
+
+.deck-on .transcript:not(.is-seen) .grade-ink {
+  transform: scaleX(0);
+}
+
+.deck-on .transcript .grade-ink {
+  transition: transform 1.3s var(--ease);
+}
+
+.grade-tick {
+  position: absolute;
+  bottom: -5px;
+  width: 1px;
+  height: 5px;
+  background: var(--line-strong);
+}
+
+.grade-tick.is-major {
+  height: 9px;
+  bottom: -9px;
+}
+
+.grade-tick-n {
+  position: absolute;
+  top: 11px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  color: var(--ink-mute);
+}
+
+/* The point the grade lands on. */
+.grade-mark {
+  position: absolute;
+  bottom: 8px;
+  left: calc(var(--fill) * 100%);
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 8px solid var(--ink);
+  transform: translateX(-50%);
+}
+
+.deck-on .transcript .grade-mark {
+  transition: opacity 0.3s ease 1.1s;
+}
+
+.deck-on .transcript:not(.is-seen) .grade-mark {
+  opacity: 0;
+}
+
+.seal {
+  flex: 0 0 auto;
+  width: clamp(112px, 13vw, 150px);
+  height: auto;
+  color: var(--ink);
+}
+
+.seal-edge {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-dasharray: 2 4;
+}
+
+.seal-inner {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+.seal-ring-text {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 1px;
+  fill: currentColor;
+}
+
+.seal-year {
+  font-family: var(--font-display);
+  font-size: 30px;
+  text-anchor: middle;
+  fill: currentColor;
+}
+
+.seal-sub {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-anchor: middle;
+  fill: currentColor;
+}
+
+/* Pressed onto the page, then left to turn very slowly. */
+.deck-on .transcript:not(.is-seen) .seal {
+  opacity: 0;
+  transform: scale(1.6) rotate(-25deg);
+}
+
+.deck-on .transcript.is-seen .seal {
+  animation:
+    stamp-in-seal 0.5s cubic-bezier(0.2, 1.5, 0.4, 1) 0.6s both,
+    seal-turn 60s linear 1.1s infinite;
+}
+
+@keyframes stamp-in-seal {
+  0%   { opacity: 0; transform: scale(1.6) rotate(-25deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+@keyframes seal-turn {
+  to { transform: rotate(360deg); }
+}
+
+/* Coursework ticked off one by one. */
+.deck-on .timeline.is-visible .chip[style] {
+  animation: chip-tick 0.4s var(--ease) both;
+  animation-delay: calc(1.2s + var(--ci, 0) * 0.07s);
+}
+
+@keyframes chip-tick {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ── Certifications — tickets ───────────────────────────────────────────── */
+
+.cred-ticket {
+  position: relative;
+  padding: clamp(1.2rem, 2.4vw, 1.75rem);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  transition: transform var(--t-mid), box-shadow var(--t-mid);
+}
+
+/* The perforation between the stub (issuer) and the ticket (certificates). */
+.cred-ticket .cred-items {
+  position: relative;
+  margin-top: 1.4rem;
+  padding-top: 1.1rem;
+  border-top: 2px dashed var(--line-strong);
+}
+
+/* Two punched notches at the ends of the perforation. They take the colour of
+   the section behind, so they read as holes in the ticket. */
+.cred-ticket .cred-items::before,
+.cred-ticket .cred-items::after {
+  content: '';
+  position: absolute;
+  top: -12px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+
+.cred-ticket .cred-items::before {
+  left: calc(-1 * clamp(1.2rem, 2.4vw, 1.75rem) - 12px);
+  clip-path: inset(0 0 0 50%);
+}
+
+.cred-ticket .cred-items::after {
+  right: calc(-1 * clamp(1.2rem, 2.4vw, 1.75rem) - 12px);
+  clip-path: inset(0 50% 0 0);
+}
+
+.cred-ticket:hover {
+  transform: translateY(-3px) rotate(-0.4deg);
+  box-shadow: 0 14px 30px -18px rgba(11, 11, 11, 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cred-ticket,
+  .cred-ticket:hover {
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ── Contact — the shout is written in outline, then inked in ─────────────── */
+
+.deck-on .deck-footer .footer-shout .gt-dark {
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.6);
+  background-image: linear-gradient(#fff, #fff);
+  background-repeat: no-repeat;
+  background-position: 0 0;
+  background-size: 0% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  transition: background-size 1.4s cubic-bezier(0.6, 0, 0.2, 1) 0.15s;
+}
+
+.deck-on .deck-footer.is-revealed .footer-shout .gt-dark {
+  background-size: 100% 100%;
+}
+
+@media print {
+  .stamp,
+  .seal {
+    display: none;
   }
 }

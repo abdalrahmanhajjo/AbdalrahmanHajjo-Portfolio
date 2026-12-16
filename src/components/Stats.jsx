@@ -1,10 +1,12 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { useInView, useReducedMotion } from 'framer-motion';
+import React, { useEffect, useId, useRef, useState } from 'react';
+import { useReducedMotion } from 'framer-motion';
 import { usePortfolio } from '../context/PortfolioContext';
 import EditableText from './edit/EditableText';
 import { AddRow, ListControls } from './edit/ListControls';
 import { useEditMode } from '../context/EditModeContext';
-import { resolveStat } from '../data/statSources';
+import { resolveStat, receiptFor } from '../data/statSources';
+import Tally from './Tally';
+import Receipt from './Receipt';
 
 const DURATION = 1400;
 
@@ -88,7 +90,19 @@ function useCountUp(target, run, animate) {
   return value;
 }
 
-const Stat = ({ stat, index, total, target, run, animate, updateField, editMode }) => {
+const Stat = ({
+  stat,
+  index,
+  total,
+  target,
+  run,
+  animate,
+  updateField,
+  editMode,
+  open,
+  onToggle,
+  receiptId,
+}) => {
   const value = useCountUp(target, run, animate);
   const derived = Boolean(stat.source);
   const final = `${target}${stat.suffix ?? ''}`;
@@ -97,7 +111,7 @@ const Stat = ({ stat, index, total, target, run, animate, updateField, editMode 
   // big number still sits on top. Assistive tech reads "Projects on this page,
   // 8", which is the more useful order anyway.
   return (
-    <div className="stat">
+    <div className={`stat${open ? ' is-open' : ''}`}>
       <EditableText
         as="dt"
         className="stat-label"
@@ -119,6 +133,9 @@ const Stat = ({ stat, index, total, target, run, animate, updateField, editMode 
         <dd className="stat-num">
           {/* The ticking number is hidden from assistive tech so it is not
               re-announced on every animation frame. */}
+          {!editMode && (
+            <Tally count={target} plus={stat.suffix === '+'} run={run} animate={animate} />
+          )}
           <span aria-hidden="true">
             {value}
             {stat.suffix}
@@ -130,6 +147,24 @@ const Stat = ({ stat, index, total, target, run, animate, updateField, editMode 
             <span className="stat-derived">counted from {stat.source}</span>
           )}
         </dd>
+      )}
+
+      {/* The whole cell is the button that prints this stat's receipt. It sits
+          over the cell rather than around it so the <dl> keeps its dt/dd
+          structure intact. */}
+      {!editMode && (
+        <button
+          type="button"
+          className="stat-hit"
+          aria-expanded={open}
+          aria-controls={receiptId}
+          onClick={onToggle}
+        >
+          <span className="sr-only">Show what “{stat.label}” counts</span>
+          <span className="stat-hint" aria-hidden="true">
+            {open ? 'Close receipt' : 'Receipt'}
+          </span>
+        </button>
       )}
 
       {editMode && (
@@ -159,7 +194,46 @@ const Stats = () => {
   const reduceMotion = useReducedMotion();
 
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, amount: 0.35 });
+  const [inView, setInView] = useState(false);
+  const hasStats = stats.length > 0;
+
+  // Watch the band once it exists. framer's useInView attached on the first
+  // render only, and on a cold load the band is not in the DOM yet (content
+  // is still loading), so it never fired: the count-up never ran, and the
+  // settle timer quietly put the numbers in place instead.
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || inView) return undefined;
+    if (typeof IntersectionObserver !== 'function') {
+      setInView(true);
+      return undefined;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setInView(true);
+          io.disconnect();
+        }
+      },
+      { threshold: 0.35 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [hasStats, editMode, inView]);
+  const receiptId = useId();
+  const [openIndex, setOpenIndex] = useState(null);
+
+  // Escape closes an open receipt.
+  useEffect(() => {
+    if (openIndex === null) return undefined;
+    const onKey = (e) => {
+      if (e.key === 'Escape') setOpenIndex(null);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [openIndex]);
+
+  const openStat = openIndex === null ? null : stats[openIndex];
 
   // Hidden from visitors when empty, but the owner needs a way back in.
   if (stats.length === 0 && !editMode) return null;
@@ -184,10 +258,25 @@ const Stats = () => {
               animate={!reduceMotion}
               updateField={updateField}
               editMode={editMode}
+              open={openIndex === i}
+              onToggle={() => setOpenIndex((cur) => (cur === i ? null : i))}
+              receiptId={receiptId}
             />
           );
         })}
       </dl>
+
+      {!editMode && (
+        <Receipt
+          id={receiptId}
+          stat={openStat}
+          index={openIndex}
+          total={openStat ? resolveStat(openStat, portfolio) : null}
+          receipt={openStat ? receiptFor(openStat, portfolio) : null}
+          animate={!reduceMotion}
+          onClose={() => setOpenIndex(null)}
+        />
+      )}
 
       {editMode && (
         <div className="edit-add-block">

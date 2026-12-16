@@ -60,6 +60,7 @@ export default function useChapterDeck(enabled) {
     let chapters = [];
     let main = null;
     let deckFooter = null;
+    let progressEls = [];
     let vh = window.innerHeight;
     let frame = 0;
 
@@ -69,6 +70,7 @@ export default function useChapterDeck(enabled) {
       // Reads first, then writes, so the browser lays out once per frame.
       const rects = chapters.map((c) => c.getBoundingClientRect());
       const mainBottom = main ? main.getBoundingClientRect().bottom : Infinity;
+      const progressRects = progressEls.map((el) => el.getBoundingClientRect());
 
       chapters.forEach((chapter, i) => {
         const next = rects[i + 1];
@@ -81,6 +83,15 @@ export default function useChapterDeck(enabled) {
         // sheet that may be several screens tall.
         chapter.style.setProperty('--oy', `${Math.round(-rects[i].top + vh / 2)}px`);
         chapter.classList.toggle('is-covered', cover > 0.001);
+      });
+
+      // [data-progress]: how far the reading line (75% down the screen) has
+      // travelled through the element. The Experience timeline inks itself in
+      // with it.
+      progressEls.forEach((el, i) => {
+        const r = progressRects[i];
+        const p = clamp01((vh * 0.75 - r.top) / Math.max(1, r.height));
+        el.style.setProperty('--p', p.toFixed(4));
       });
 
       // Which sheet is under the header? Night sheets flip it to dark glass.
@@ -113,6 +124,7 @@ export default function useChapterDeck(enabled) {
       chapters = Array.from(document.querySelectorAll('.chapter'));
       main = document.querySelector('.app-main');
       deckFooter = document.querySelector('.deck-footer');
+      progressEls = Array.from(document.querySelectorAll('[data-progress]'));
 
       chapters.forEach((c) => {
         c.style.setProperty('--stick', `${Math.min(0, vh - c.offsetHeight)}px`);
@@ -172,6 +184,7 @@ export default function useChapterDeck(enabled) {
       lenis?.destroy();
       lenis = null;
       root.classList.remove('deck-on', 'deck-dark-under');
+      progressEls.forEach((el) => el.style.removeProperty('--p'));
       chapters.forEach((c) => {
         c.classList.remove('is-covered');
         c.style.removeProperty('--cover');

@@ -37,7 +37,7 @@ const Certifications = () => {
         {groups.map((group, gi) => {
           const items = group.items ?? [];
           return (
-            <div key={group.title ?? gi}>
+            <div key={group.title ?? gi} className="cred-ticket">
               <EditableText
                 as="h3"
                 className="cred-group-title"

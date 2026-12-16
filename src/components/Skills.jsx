@@ -1,3 +1,4 @@
+import Tally from './Tally';
 import React, { useId, useMemo, useRef, useState } from 'react';
 import { FaChevronDown, FaSearch, FaTimes } from 'react-icons/fa';
 import { usePortfolio } from '../context/PortfolioContext';
@@ -393,6 +394,7 @@ const Skills = () => {
                         )}
                         <span className="skill-group-name">{group.title}</span>
                         <span className="skill-group-count">
+                          <Tally count={group.skills.length} run animate={false} />
                           {group.skills.length}
                           <span className="sr-only"> skills</span>
                         </span>

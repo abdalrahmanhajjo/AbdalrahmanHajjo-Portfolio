@@ -1,3 +1,4 @@
+import Transcript from './Transcript';
 import React from 'react';
 import { usePortfolio } from '../context/PortfolioContext';
 import { useEditMode } from '../context/EditModeContext';
@@ -20,7 +21,7 @@ const blankEntry = () => ({
 //
 // Owner tooling matches Experience: add, reorder and delete entries, plus the
 // coursework chips, which previously rendered but could not be changed.
-const Education = () => {
+const Education = ({ motion = false }) => {
   const { portfolio, updateField } = usePortfolio();
   const { editMode } = useEditMode();
   const entries = portfolio?.education ?? [];
@@ -111,6 +112,8 @@ const Education = () => {
                   />
                 )}
 
+                {!editMode && <Transcript item={item} motion={motion} />}
+
                 {editMode ? (
                   <EditableChips
                     path={`education.${i}.coursework`}
@@ -121,8 +124,8 @@ const Education = () => {
                 ) : (
                   coursework.length > 0 && (
                     <div className="card-tech">
-                      {coursework.map((c) => (
-                        <span className="chip" key={c}>
+                      {coursework.map((c, ci) => (
+                        <span className="chip" key={c} style={{ '--ci': ci }}>
                           {c}
                         </span>
                       ))}

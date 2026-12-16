@@ -88,3 +88,67 @@ export function resolveStat(stat, portfolio) {
     return hasManual ? toCount(manual) : 0;
   }
 }
+
+/**
+ * The itemised receipt behind a stat: what was counted to get the number.
+ *
+ * Every derived stat can show its working, because the working is the page.
+ * Returns `{ lines: [{ label, meta }], unit, note }`. A hand-entered stat has
+ * no lines — the site cannot know what it counts — and says so in `note`.
+ * Total and defensive in the same way as `resolveStat`: never throws.
+ */
+export function receiptFor(stat, portfolio) {
+  const empty = {
+    lines: [],
+    unit: '',
+    note: 'Hand-counted. The work behind this number is not listed on this page.',
+  };
+  if (!stat || typeof stat !== 'object' || !stat.source) return empty;
+
+  try {
+    switch (stat.source) {
+      case 'projects':
+        return {
+          lines: list(portfolio?.projects).map((p) => ({
+            label: String(p?.title ?? 'Untitled'),
+            meta: String(p?.date ?? ''),
+          })),
+          unit: '',
+          note: 'Counted from Featured work below. Nothing here is typed in.',
+        };
+      case 'certifications':
+        return {
+          lines: list(portfolio?.certifications).flatMap((group) =>
+            list(group?.items).map((item) => ({
+              label: String(item?.name ?? 'Certificate'),
+              meta: String(group?.org ?? ''),
+            }))
+          ),
+          unit: '',
+          note: 'Counted from the Certifications section. Each one links to its proof.',
+        };
+      case 'skills':
+        return {
+          lines: list(portfolio?.skills).map((group) => ({
+            label: String(group?.title ?? 'Skills'),
+            meta: `×${list(group?.skills).length}`,
+          })),
+          unit: '',
+          note: 'Counted from Technical expertise, group by group.',
+        };
+      case 'yearsExperience':
+        return {
+          lines: list(portfolio?.experience).map((role) => ({
+            label: String(role?.title ?? role?.role ?? 'Role'),
+            meta: String(role?.start ?? ''),
+          })),
+          unit: ' yrs',
+          note: `Whole years since ${firstYear(portfolio)}, the earliest start date above.`,
+        };
+      default:
+        return empty;
+    }
+  } catch {
+    return empty;
+  }
+}
