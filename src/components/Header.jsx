@@ -3,6 +3,8 @@ import { FaBars, FaTimes } from 'react-icons/fa';
 import { usePortfolio } from '../context/PortfolioContext';
 import { useEditMode } from '../context/EditModeContext';
 import EditableText from './edit/EditableText';
+import naturalTop from '../utils/naturalTop';
+import { getLenis } from '../hooks/useChapterDeck';
 
 // In-page sections, in scroll order. The label is what appears in the pill.
 //
@@ -59,22 +61,39 @@ const Header = () => {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Scrollspy — highlight whichever section owns the middle of the viewport.
+  // Scrollspy — highlight whichever section owns the line 45% down the screen.
+  //
+  // Measured against each section's natural position (utils/naturalTop) rather
+  // than with an IntersectionObserver: in the chapter deck a finished sheet
+  // stays pinned on screen underneath the next one, so it never "leaves" the
+  // viewport and an observer would keep reporting it as current on the way
+  // back up.
   useEffect(() => {
-    const sections = NAV.map(({ id }) => document.getElementById(id)).filter(Boolean);
-    if (!sections.length) return undefined;
+    let frame = 0;
+    const compute = () => {
+      frame = 0;
+      const line = window.scrollY + window.innerHeight * 0.45;
+      const atEnd =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      let current = NAV[0].id;
+      NAV.forEach(({ id }) => {
+        const el = document.getElementById(id);
+        if (el && naturalTop(el) <= line) current = id;
+      });
+      setActive(atEnd ? NAV[NAV.length - 1].id : current);
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(compute);
+    };
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) setActive(entry.target.id);
-        });
-      },
-      { rootMargin: '-45% 0px -50% 0px', threshold: 0 }
-    );
-
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
+    compute();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+    };
   }, [portfolio]);
 
   // ── Sliding indicator (wide screens only) ────────────────────────────────
@@ -102,12 +121,14 @@ const Header = () => {
   const closeMenu = useCallback(({ restoreFocus = false } = {}) => {
     setMenuOpen(false);
     document.body.style.overflow = '';
+    getLenis()?.start();
     if (restoreFocus) toggleRef.current?.focus();
   }, []);
 
   const openMenu = () => {
     setMenuOpen(true);
     document.body.style.overflow = 'hidden';
+    getLenis()?.stop();
   };
 
   // Dialog behaviour: focus in on open, trapped while open, Escape closes,

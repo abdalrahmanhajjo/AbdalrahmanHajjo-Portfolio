@@ -1,0 +1,391 @@
+/* ==========================================================================
+   DECK — the page as a stack of sheets
+   ==========================================================================
+
+   Behaviour lives in hooks/useChapterDeck.js. Everything that moves hangs off
+   `html.deck-on`, which the hook adds only for visitors who have not asked for
+   reduced motion and are not in edit mode. Without that class this file does
+   almost nothing: the sheets are ordinary blocks in ordinary flow.
+
+   The metaphor is a ledger binder. Each section is a sheet with a numbered
+   divider tab on its top edge. Reaching the end of a sheet pins it; the next
+   one slides up over it, and the one underneath sinks and darkens. At the end
+   the whole stack lifts off the dark contact block that was underneath it all
+   along.
+   ========================================================================== */
+
+:root {
+  --r-sheet: clamp(18px, 2.4vw, 34px);
+  --sheet-lift: 0 -26px 60px -24px rgba(11, 11, 11, 0.32);
+}
+
+/* ── Sheets ───────────────────────────────────────────────────────────────── */
+
+.chapter-mark {
+  display: block;
+  height: 0;
+}
+
+.chapter {
+  --sheet: var(--paper);
+  position: relative;
+}
+
+.chapter[data-chapter='manifesto'] { --sheet: var(--night); }
+.chapter[data-chapter='about'],
+.chapter[data-chapter='skills'],
+.chapter[data-chapter='education'] { --sheet: var(--paper-2); }
+
+/* Empty when a section failed to render; a sheet with nothing on it would be
+   a blank page with a tab. */
+.chapter:not(:has(section, .section-error)) {
+  display: none;
+}
+
+.chapter-body {
+  position: relative;
+  background: var(--sheet);
+}
+
+.chapter-shade,
+.chapter-tab {
+  display: none;
+}
+
+.deck-on .chapter {
+  position: sticky;
+  top: var(--stick, 0px);
+}
+
+.deck-on .chapter:not([data-chapter='home']) .chapter-body {
+  border-radius: var(--r-sheet) var(--r-sheet) 0 0;
+  overflow: clip;
+  box-shadow: var(--sheet-lift);
+}
+
+/* The sheet underneath: sinks towards the middle of the screen and darkens. */
+.deck-on .chapter.is-covered .chapter-body {
+  transform: scale(calc(1 - var(--cover, 0) * 0.06));
+  transform-origin: 50% var(--oy, 50%);
+  border-radius: var(--r-sheet);
+  will-change: transform;
+}
+
+.deck-on .chapter-shade {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  background: #050505;
+  opacity: 0;
+}
+
+.deck-on .chapter.is-covered .chapter-shade {
+  opacity: calc(var(--cover, 0) * 0.6);
+}
+
+/* ── Divider tabs ─────────────────────────────────────────────────────────
+   Staggered across three positions, like the cut tabs in a binder, so as a
+   sheet arrives its tab is never where the last one was. */
+.deck-on .chapter-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  position: absolute;
+  z-index: 2;
+  bottom: calc(100% - 1px);
+  left: calc(var(--gutter) + var(--tab, 0) * clamp(4.75rem, 14vw, 12rem));
+  height: 32px;
+  padding-inline: 0.95rem;
+  border-radius: 11px 11px 0 0;
+  background: var(--sheet);
+  box-shadow: 0 -10px 22px -14px rgba(11, 11, 11, 0.35);
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-mute);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.chapter-tab-num {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.chapter[data-chapter='manifesto'] .chapter-tab { color: rgba(255, 255, 255, 0.72); }
+.chapter[data-chapter='manifesto'] .chapter-tab-num { color: #fff; }
+
+/* ── The lift at the end ──────────────────────────────────────────────────
+   The last sheet rounds its bottom edge and casts a shadow downward; the
+   contact block is pinned beneath it and comes out of the dark as it lifts. */
+.deck-on .app-main {
+  position: relative;
+  z-index: 1;
+}
+
+.deck-on .app-main > .chapter:last-child .chapter-body {
+  border-radius: var(--r-sheet);
+  box-shadow: var(--sheet-lift), 0 40px 80px -30px rgba(0, 0, 0, 0.55);
+}
+
+.deck-footer {
+  position: relative;
+}
+
+.deck-footer-shade {
+  display: none;
+}
+
+.deck-on .deck-footer {
+  position: sticky;
+  bottom: var(--stick-b, 0px);
+  z-index: 0;
+  /* Covered by the stack, so it must be painted even while "offscreen". */
+}
+
+.deck-on .deck-footer .footer {
+  content-visibility: visible;
+  transform: translateY(calc((1 - var(--reveal, 1)) * -7vh))
+    scale(calc(0.94 + var(--reveal, 1) * 0.06));
+  transform-origin: 50% 0;
+}
+
+.deck-on .deck-footer.is-revealed .footer {
+  transform: none;
+}
+
+.deck-on .deck-footer-shade {
+  display: block;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: #000;
+  opacity: calc((1 - var(--reveal, 1)) * 0.75);
+}
+
+/* ── Manifesto — "from ink to data" ───────────────────────────────────────── */
+
+.manifesto {
+  background: var(--night);
+  color: #fff;
+  --scan: 1;
+}
+
+.manifesto-stage {
+  padding-block: clamp(5rem, 11vw, 10rem);
+}
+
+.deck-on .manifesto {
+  height: 260vh;
+  height: 260svh;
+}
+
+.deck-on .manifesto-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  display: flex;
+  align-items: center;
+  padding-block: 0;
+}
+
+.manifesto-inner {
+  width: 100%;
+}
+
+.manifesto-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: clamp(1.5rem, 3vw, 2.75rem);
+  font-family: var(--font-mono);
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.manifesto-eyebrow-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.14);
+}
+
+.manifesto-text {
+  position: relative;
+  display: grid;
+  max-width: 21em;
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 4.4vw, 4.4rem);
+}
+
+.manifesto-ink,
+.manifesto-data,
+.manifesto-edit {
+  grid-area: 1 / 1;
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.85rem, 4.4vw, 4.4rem);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  text-wrap: pretty;
+}
+
+.manifesto-edit {
+  max-width: 21em;
+}
+
+/* The ink: the same words, faint and a little soft, like pencil. */
+.manifesto-ink {
+  color: rgba(255, 255, 255, 0.17);
+  filter: blur(0.5px);
+}
+
+/* The data: everything the scan line has already passed over. */
+.manifesto-data {
+  color: #fff;
+  clip-path: inset(0 0 calc(100% - var(--scan) * 100%) 0);
+}
+
+.manifesto-scan {
+  display: none;
+}
+
+.deck-on .manifesto-scan {
+  display: block;
+  position: absolute;
+  left: -3%;
+  right: -3%;
+  top: calc(var(--scan) * 100%);
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.95) 12%,
+    rgba(255, 255, 255, 0.95) 88%,
+    transparent
+  );
+  box-shadow: 0 0 22px 3px rgba(255, 255, 255, 0.28);
+  opacity: min(1, calc((1 - var(--scan)) * 14));
+  pointer-events: none;
+}
+
+/* A soft wake just above the line, where the type has only just set. */
+.deck-on .manifesto-scan::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: clamp(2.5rem, 6vw, 5rem);
+  background: linear-gradient(to top, rgba(255, 255, 255, 0.07), transparent);
+}
+
+.manifesto-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: clamp(1.5rem, 3vw, 2.75rem);
+}
+
+.manifesto-top .manifesto-eyebrow {
+  margin-bottom: 0;
+}
+
+.manifesto-status {
+  display: none;
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+  font-variant-numeric: tabular-nums;
+}
+
+.deck-on .manifesto-status {
+  display: inline;
+}
+
+/* ── Header over a dark sheet ─────────────────────────────────────────────
+   The frosted white header turns to a grey slab over the night sheet, so it
+   switches to dark glass while that sheet is under it. */
+.deck-on.deck-dark-under .header {
+  background: rgba(10, 10, 10, 0.62);
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+.deck-on.deck-dark-under .header .brand,
+.deck-on.deck-dark-under .header .menu-btn[aria-expanded='false'] {
+  color: #fff;
+}
+
+.deck-on.deck-dark-under .header .menu-btn[aria-expanded='false'] {
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+/* ── Smooth scrolling (Lenis) ─────────────────────────────────────────────── */
+
+html.deck-on {
+  scroll-behavior: auto;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* ── Output modes ─────────────────────────────────────────────────────────── */
+
+@media print {
+  .deck-on .chapter,
+  .deck-on .deck-footer,
+  .deck-on .manifesto-stage {
+    position: static;
+  }
+
+  .deck-on .manifesto {
+    height: auto;
+  }
+
+  .chapter-tab,
+  .chapter-shade,
+  .deck-footer-shade,
+  .manifesto-ink,
+  .manifesto-scan {
+    display: none !important;
+  }
+
+  .manifesto-data {
+    clip-path: none;
+  }
+
+  .deck-on .chapter-body,
+  .deck-on .deck-footer .footer {
+    transform: none !important;
+    box-shadow: none !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .manifesto-ink,
+  .manifesto-scan {
+    display: none;
+  }
+
+  .manifesto-data {
+    clip-path: none;
+  }
+}
